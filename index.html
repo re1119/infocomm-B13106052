@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼用 Claude 的人一定會讓你知道？｜B13106052 黃子芸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Silkscreen&display=swap">
+<style>
+:root{
+  --dark:#0D0D0D; --light:#F5F4F0;
+  --acc:#D97757;      /* Claude 暖橘：深底用 */
+  --acc-l:#C0532D;    /* 同色系調深：米白底用，維持可讀性 */
+  --mute-d:#9C978F; --mute-l:#5E5A54; --line-d:#3A3733; --line-l:#D8D4CC;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;font-family:'Noto Serif TC','Songti TC',serif}
+.slide.active{display:block;animation:in .5s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.dark{background:var(--dark);color:#FFFFFF}
+.light{background:var(--light);color:var(--dark)}
+.dark .hl{color:var(--acc)} .light .hl{color:var(--acc-l)}
+.en{font-family:'Fraunces','Noto Serif TC',serif}
+.pix{font-family:'Silkscreen','Courier New',monospace;letter-spacing:3px}
+.abs{position:absolute;margin:0}
+.label{left:180px;top:120px;font-size:24px}
+.dark .label,.dark .page,.dark .mute{color:var(--mute-d)} .light .label,.light .page,.light .mute{color:var(--mute-l)}
+.page{position:absolute;right:120px;bottom:72px;font-size:22px;margin:0}
+.body{font-size:40px;font-weight:700;line-height:1.4}
+.src{font-size:22px;line-height:1.5}
+.dark .src{color:var(--mute-d)} .light .src{color:var(--mute-l)}
+.bar{position:absolute;width:6px;background:var(--acc)}
+.critter{position:absolute;shape-rendering:crispEdges}
+p{margin:0}
+.card{background:#FFFFFF;border:1px solid var(--line-l);border-radius:28px}
+.dcard{border:1px solid var(--line-d);border-radius:28px}
+.chip{display:inline-block;padding:8px 18px;border-radius:999px;font-size:24px}
+.rows p{font-size:24px;line-height:1.5;margin-top:14px}
+.rows b{display:inline-block;width:72px;font-weight:700}
+/* 講稿面板 */
+.notes{display:none}
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(20,19,17,.96);color:#EDEAE4;
+  font:20px/1.75 'Noto Serif TC',serif;padding:24px 40px 28px;border-top:2px solid var(--acc);display:none;z-index:10}
+#panel.open{display:block}
+#panel b{color:var(--acc);font-family:'Silkscreen',monospace;font-weight:400;letter-spacing:2px;font-size:16px}
+#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);color:#9C978F;font:15px 'Noto Serif TC',serif;
+  background:rgba(0,0,0,.6);padding:8px 18px;border-radius:999px;transition:opacity .8s;z-index:11}
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{overflow:visible;height:auto;background:none}
+  .deck{position:static;display:block}
+  .stage{transform:none!important;width:1920px;height:auto}
+  .slide{display:block!important;position:relative;width:1920px;height:1080px;page-break-after:always;break-after:page;animation:none}
+  #panel,#hint{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="critter" viewBox="0 0 13 9">
+    <rect x="1" y="0" width="11" height="6"/><rect x="0" y="2" width="1" height="2"/><rect x="12" y="2" width="1" height="2"/>
+    <rect x="2" y="6" width="1" height="3"/><rect x="4" y="6" width="1" height="3"/><rect x="8" y="6" width="1" height="3"/><rect x="10" y="6" width="1" height="3"/>
+    <rect x="3" y="1" width="1" height="2" class="eye"/><rect x="9" y="1" width="1" height="2" class="eye"/>
+  </symbol>
+</svg>
+<div class="deck"><div class="stage" id="stage">
+
+<!-- 1 封面 -->
+<section class="slide dark">
+  <p class="abs pix label">MARKETING COMMUNICATION</p>
+  <div class="bar" style="left:180px;top:300px;height:240px"></div>
+  <h1 class="abs" style="left:240px;top:300px;width:1120px;font-size:96px;font-weight:900;line-height:1.25">為什麼用 <span class="hl en">Claude</span> 的人<br>一定會讓你知道？</h1>
+  <p class="abs mute" style="left:240px;top:580px;width:1000px;font-size:40px">Claude 的品牌行銷與身分標籤</p>
+  <p class="abs" style="left:240px;top:860px;font-size:32px;font-weight:700"><span class="en">B13106052</span>　黃子芸</p>
+  <p class="abs mute" style="left:240px;top:912px;font-size:24px">取徑：行銷傳播　<span class="en">2026.12.18</span></p>
+  <svg class="critter" style="left:1400px;top:420px;width:390px;height:270px;fill:#D97757" aria-label="像素小怪獸"><use href="#critter"/><style>.eye{fill:#0D0D0D}</style></svg>
+  <svg class="abs" style="left:1240px;top:760px;width:560px;height:4px" aria-hidden="true"><rect width="560" height="2" fill="#3A3733"/></svg>
+  <p class="page pix">01 / 11</p>
+  <aside class="notes">大家好，我是黃子芸，取徑是行銷傳播。先問大家：你們平常會說「我問一下 AI」，還是會直接講出自己用哪一家？我今年從 Gemini 換到 Claude，這個題目就是從我身邊的現象開始的。</aside>
+</section>
+
+<!-- 2 事件 -->
+<section class="slide light">
+  <p class="abs pix label">01 THE EVENT</p>
+  <div class="abs card" style="left:180px;top:250px;width:960px;padding:44px 52px">
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:24px">
+      <div style="width:60px;height:60px;border-radius:50%;background:#D8D4CC"></div>
+      <p class="en mute" style="font-size:26px">@ald•••• · Threads</p>
+    </div>
+    <p style="margin:0 0 28px;font-size:44px;font-weight:700;line-height:1.45">要判斷同學的認知水平，<br>直接問他平常用什麼 AI 就好。</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <span class="chip" style="background:#0D0D0D;color:#F5F4F0">Claude Code・Codex　分組必跟</span>
+      <span class="chip" style="border:1px solid var(--line-l)">ChatGPT・Gemini　斟酌</span>
+      <span class="chip" style="border:1px solid var(--line-l)">Meta AI　「大學的貴人」</span>
+    </div>
+  </div>
+  <p class="abs en" style="left:1260px;top:250px;font-size:180px;font-weight:700;line-height:1;color:var(--acc-l)">242K</p>
+  <p class="abs" style="left:1268px;top:450px;font-size:30px">次瀏覽・<span class="en">4.1K</span> 讚・<span class="en">922</span> 次分享</p>
+  <div class="abs card" style="left:1260px;top:540px;width:480px;padding:28px 32px">
+    <p class="mute" style="font-size:22px">另一則貼文</p>
+    <p style="margin-top:12px;font-size:26px;line-height:1.6">別人：「我問一下 <span class="en">AI</span>」<br><span style="font-weight:700">Claude 使用者：「我問一下 <span class="en">Claude</span>」</span></p>
+  </div>
+  <p class="abs body" style="left:180px;top:800px;width:1400px">用哪個 AI，被當成<span class="hl">聰不聰明</span>。</p>
+  <p class="abs src" style="left:180px;top:880px;width:1400px">Threads，2026 年 11 月；分享數遠高於轉發，代表多數人是私訊傳給朋友</p>
+  <p class="page pix">02 / 11</p>
+  <aside class="notes">Threads 上一篇 24 萬人看過的貼文說：要判斷同學的認知水平，問他用什麼 AI 就好，用 Claude Code 的人分組一定要跟。它被分享了 922 次，比轉發多很多，代表很多人是私訊傳給朋友。另一篇也在笑：只有 Claude 使用者會說「我問一下 Claude」。我想問：這個形象是誰在賣的？</aside>
+</section>
+
+<!-- 3 公司做了什麼 -->
+<section class="slide dark">
+  <p class="abs pix label">02 THE BRAND</p>
+  <svg class="abs" style="left:200px;top:358px;width:1540px;height:4px" aria-hidden="true"><rect width="1540" height="2" fill="#3A3733"/></svg>
+  <div class="abs" style="left:180px;top:340px;width:1600px;display:flex;justify-content:space-between">
+    <div style="width:360px">
+      <div style="width:40px;height:40px;border-radius:50%;background:#F5F4F0"></div>
+      <p class="en" style="margin-top:32px;font-size:48px;font-weight:700">2025.09</p>
+      <p style="margin-top:12px;font-size:28px;font-weight:700">首支品牌廣告</p>
+      <p class="mute" style="margin-top:8px;font-size:24px;line-height:1.5">「<span class="en">Keep thinking</span>」，<br>在歐美投放</p>
+    </div>
+    <div style="width:360px">
+      <div style="width:40px;height:40px;border-radius:50%;background:#F5F4F0"></div>
+      <p class="en" style="margin-top:32px;font-size:48px;font-weight:700">2026.01</p>
+      <p style="margin-top:12px;font-size:28px;font-weight:700"><span class="en">Cowork</span> 上線</p>
+      <p class="mute" style="margin-top:8px;font-size:24px;line-height:1.5">不用寫程式的 <span class="en">Claude Code</span>，<br>對手 7 月才跟上</p>
+    </div>
+    <div style="width:360px">
+      <div style="width:40px;height:40px;border-radius:50%;background:#F5F4F0"></div>
+      <p class="en" style="margin-top:32px;font-size:48px;font-weight:700">2026.02</p>
+      <p style="margin-top:12px;font-size:28px;font-weight:700">超級盃廣告</p>
+      <p class="mute" style="margin-top:8px;font-size:24px;line-height:1.5">「<span class="en">Ads are coming to AI.<br>But not to Claude.</span>」</p>
+    </div>
+    <div style="width:360px">
+      <div style="width:40px;height:40px;border-radius:50%;background:#D97757"></div>
+      <p class="en hl" style="margin-top:32px;font-size:48px;font-weight:700">持續</p>
+      <p style="margin-top:12px;font-size:28px;font-weight:700">校園與社群</p>
+      <p class="mute" style="margin-top:8px;font-size:24px;line-height:1.5">校園大使、<span class="en">Builder Club</span>、<br>台北 <span class="en">Claude</span> 工作坊</p>
+    </div>
+  </div>
+  <p class="abs body" style="left:180px;top:790px;width:1560px">台灣看不到廣告，但<span class="hl">社群</span>一直都在。</p>
+  <p class="abs src" style="left:180px;top:870px;width:1560px">Axios 2025/9/18；TechCrunch 2026/1/12；Famous Campaigns 2026/2；Claude Campus Program；Luma 台北活動頁</p>
+  <p class="page pix">03 / 11</p>
+  <aside class="notes">公司端做了什麼？Anthropic 的品牌廣告和超級盃廣告都在歐美投放，台灣幾乎看不到。但它一月推出 Cowork，不用寫程式也能用，OpenAI 到七月才推出類似功能；另外有校園大使、學生社團和台北的工作坊。它在台灣靠的不是廣告，是產品和社群。</aside>
+</section>
+
+<!-- 4 SMCR -->
+<section class="slide light">
+  <p class="abs pix label">03 SMCR</p>
+  <svg class="abs" style="left:310px;top:398px;width:1300px;height:4px" aria-hidden="true"><rect width="1300" height="2" fill="#D8D4CC"/></svg>
+  <div class="abs" style="left:180px;top:300px;width:1560px;display:flex;justify-content:space-between;text-align:center">
+    <div style="width:270px"><p class="en" style="font-size:120px;line-height:1;background:var(--light)">S</p><p style="margin-top:28px;font-size:28px;line-height:1.5"><span class="en">Anthropic</span></p></div>
+    <div style="width:270px"><p class="en" style="font-size:120px;line-height:1;background:var(--light)">M</p><p style="margin-top:28px;font-size:28px;line-height:1.5">「用 <span class="en">Claude</span><br>比較厲害」</p></div>
+    <div style="width:270px"><p class="en hl" style="font-size:120px;line-height:1;background:var(--light)">C</p><p style="margin-top:28px;font-size:28px;line-height:1.5">講師、學生的<br>社群貼文</p></div>
+    <div style="width:270px"><p class="en" style="font-size:120px;line-height:1;background:var(--light)">R</p><p style="margin-top:28px;font-size:28px;line-height:1.5">大學生、<br>知識工作者</p></div>
+    <div style="width:270px"><p class="en" style="font-size:120px;line-height:1;background:var(--light)">E</p><p style="margin-top:28px;font-size:28px;line-height:1.5">用哪個 <span class="en">AI</span><br>＝能力標籤</p></div>
+  </div>
+  <p class="abs body" style="left:180px;top:790px;width:1560px;text-align:center">訊息不是公司說的，是<span class="hl">使用者</span>轉述的。</p>
+  <p class="page pix">04 / 11</p>
+  <aside class="notes">用 SMCR 拆解：來源是 Anthropic，訊息是「用 Claude 比較厲害」，但真正的管道是社群上的講師和學生，受眾是大學生和知識工作者，效果是用哪個 AI 變成能力的標籤。</aside>
+</section>
+
+<!-- 5 理論 -->
+<section class="slide dark">
+  <p class="abs pix label">04 THEORY</p>
+  <h2 class="abs" style="left:180px;top:250px;width:1560px;text-align:center;font-size:80px;font-weight:900;line-height:1.35">品牌先畫出<span class="hl">一個人</span>，<br>使用者再把他演出來。</h2>
+  <div class="abs" style="left:240px;top:600px;width:1440px;display:flex;justify-content:space-between">
+    <div class="dcard" style="width:680px;padding:36px 44px">
+      <p class="en" style="font-size:36px;font-style:italic">Primary persona</p>
+      <p class="mute" style="margin-top:8px;font-size:24px">品牌預設的使用者樣貌</p>
+      <p style="margin-top:20px;font-size:28px;line-height:1.5"><span class="en">Claude Code</span>、架構師認證 →<br>「會寫程式、很聰明的人」</p>
+    </div>
+    <div class="dcard" style="width:680px;padding:36px 44px">
+      <p class="en" style="font-size:36px;font-style:italic">Two-step flow</p>
+      <p class="mute" style="margin-top:8px;font-size:24px">兩級傳播</p>
+      <p style="margin-top:20px;font-size:28px;line-height:1.5">官方 → 講師、技術學生 →<br>同學之間互相評價</p>
+    </div>
+  </div>
+  <p class="page pix">05 / 11</p>
+  <aside class="notes">兩個概念。primary persona：品牌用預期的使用者樣貌當形象的錨點，Claude 的樣貌是「會寫程式、很聰明的人」，所以才有用 AI 判斷認知水平的梗。兩級傳播：官方訊息先到意見領袖，再由他們傳給一般人。</aside>
+</section>
+
+<!-- 6 誰在推 -->
+<section class="slide light">
+  <p class="abs pix label">05 WHO SHARES</p>
+  <div class="abs" style="left:180px;top:230px;width:1560px;display:flex;justify-content:space-between">
+    <div class="card rows" style="width:490px;padding:36px 40px">
+      <p class="pix mute" style="margin:0;font-size:20px">TYPE A</p>
+      <p style="margin-top:10px;font-size:40px;font-weight:900">技術學生</p>
+      <p class="en" style="font-size:30px">數百人追蹤</p>
+      <p><b>形象</b>學程式、解資安題的學生</p>
+      <p><b>目的</b>記錄學習、跟同好互動</p>
+      <p><b>能力</b>會寫程式</p>
+      <p><b>品牌</b>工具的一部分</p>
+    </div>
+    <div class="card rows" style="width:490px;padding:36px 40px;border:2px solid var(--acc-l)">
+      <p class="pix hl" style="margin:0;font-size:20px">TYPE B</p>
+      <p style="margin-top:10px;font-size:40px;font-weight:900">自媒體講師</p>
+      <p class="en" style="font-size:30px">1 萬–5 萬人追蹤</p>
+      <p><b>形象</b>AI 講師、行銷顧問</p>
+      <p><b>目的</b>經營個人品牌、開課接案</p>
+      <p><b>能力</b>懂 AI 應用，不一定寫程式</p>
+      <p><b>品牌</b><span class="en">Claude</span> 寫進主頁標籤</p>
+    </div>
+    <div class="rows" style="width:490px;padding:36px 40px;border:2px dashed var(--line-l);border-radius:28px;color:var(--mute-l)">
+      <p class="pix" style="margin:0;font-size:20px">TYPE C</p>
+      <p style="margin-top:10px;font-size:40px;font-weight:900">一般使用者</p>
+      <p class="en" style="font-size:30px">樣本中幾乎缺席</p>
+      <p><b>形象</b>文組學生、上班族</p>
+      <p><b>目的</b>分享用 AI 做的成果</p>
+      <p><b>能力</b>不寫程式</p>
+      <p><b>品牌</b>很少提到</p>
+    </div>
+  </div>
+  <p class="abs body" style="left:180px;top:830px;width:1560px">意見領袖不是工程師，是<span class="hl">自媒體講師</span>。</p>
+  <p class="abs src" style="left:180px;top:905px;width:1560px">我蒐集的 Threads 發文者主頁，2026 年 11–12 月；小帳號已匿名</p>
+  <p class="page pix">06 / 11</p>
+  <aside class="notes">老師建議比較不同推 Claude 的人。我點進發文者的主頁，分成三種：技術學生，幾百人追蹤，分享寫程式；自媒體講師，一到五萬人追蹤，把 Claude 寫在主頁上，靠教 AI 開課接案；一般使用者在我的樣本裡幾乎沒有主動提到品牌。真正把訊息帶給一般人的，是這些講師。</aside>
+</section>
+
+<!-- 7 發現一：品牌階級 -->
+<section class="slide dark">
+  <p class="abs pix label">06 FINDING</p>
+  <svg class="abs" style="left:180px;top:250px;width:1100px;height:520px" aria-hidden="true">
+    <polyline points="0,120 260,120 260,260 520,260 520,390 780,390 780,510 1100,510" fill="none" stroke="#3A3733" stroke-width="2"/>
+  </svg>
+  <p class="abs en hl" style="left:180px;top:250px;font-size:88px;font-weight:700;line-height:1">Claude</p>
+  <p class="abs en" style="left:450px;top:420px;font-size:60px;line-height:1">GPT</p>
+  <p class="abs en" style="left:710px;top:550px;font-size:60px;line-height:1">Gemini</p>
+  <p class="abs mute" style="left:970px;top:672px;font-size:40px;line-height:1"><span class="en">Copilot・Siri・</span>豆包</p>
+  <p class="abs mute" style="left:1360px;top:250px;width:420px;font-size:30px;line-height:1.6">「你不要胡亂推理，<br>搞得自己像 <span class="en">GPT</span>。」</p>
+  <div class="abs" style="left:1360px;top:420px;width:420px">
+    <p class="en" style="font-size:64px;font-weight:700;line-height:1">5<span class="mute" style="font-size:28px"> / 10</span></p>
+    <p class="mute" style="margin-top:8px;font-size:24px">則回覆說「用 <span class="en">Gemini</span> 罵更狠」</p>
+    <p class="en" style="margin-top:32px;font-size:64px;font-weight:700;line-height:1">2–3<span class="mute" style="font-size:28px"> / 10</span></p>
+    <p class="mute" style="margin-top:8px;font-size:24px">則替 <span class="en">GPT</span>、<span class="en">Gemini</span> 說話</p>
+  </div>
+  <p class="abs body" style="left:180px;top:830px;width:1500px">罵 Claude，最狠的是說它<span class="hl">像別家</span>。</p>
+  <p class="abs src" style="left:180px;top:905px;width:1500px">Threads @metaissh1t，2026/11/19，20 萬次瀏覽、6,200 讚；回覆為截圖整理</p>
+  <p class="page pix">07 / 11</p>
+  <aside class="notes">第一個發現：一篇 20 萬次瀏覽的貼文說 Claude 今天有點笨，就對它用了「最高羞辱」：說它像 GPT。我整理的 10 則回覆裡，有 5 則說用 Gemini 罵更狠。就算 Claude 表現不好，大家罵它的方式也是「你像別家」，品牌位置反而被強化。也有兩三則替別家說話，不是一面倒。</aside>
+</section>
+
+<!-- 8 發現二：缺口 -->
+<section class="slide light">
+  <p class="abs pix label">07 THE GAP</p>
+  <div class="abs" style="left:240px;top:300px;width:560px">
+    <p class="pix mute" style="font-size:24px">OFFICIAL</p>
+    <p style="margin-top:16px;font-size:64px;font-weight:900">官方認證</p>
+    <p class="mute" style="margin-top:20px;font-size:28px;line-height:1.6">架構師認證：只開放企業夥伴<br>個人：只有免費線上課程</p>
+  </div>
+  <svg class="abs" style="left:820px;top:390px;width:280px;height:60px" aria-hidden="true">
+    <line x1="0" y1="30" x2="280" y2="30" stroke="#C0532D" stroke-width="3" stroke-dasharray="14 12"/>
+  </svg>
+  <p class="abs hl" style="left:928px;top:450px;font-size:32px;font-weight:700">缺口</p>
+  <div class="abs" style="left:1140px;top:300px;width:600px">
+    <p class="pix mute" style="font-size:24px">CREATORS</p>
+    <p style="margin-top:16px;font-size:64px;font-weight:900">講師貼文</p>
+    <p class="mute" style="margin-top:20px;font-size:28px;line-height:1.6">整理「個人能考」的學習清單<br>清單也列了微軟、<span class="en">Hugging Face</span></p>
+  </div>
+  <p class="abs body" style="left:180px;top:760px;width:1560px;text-align:center">官方顧企業，個人靠<span class="hl">講師</span>補位。</p>
+  <p class="abs src" style="left:180px;top:850px;width:1560px;text-align:center">據江江教練 Threads 貼文，2026/12/1（認證資格為貼文說法，未另行查證）</p>
+  <p class="page pix">08 / 11</p>
+  <aside class="notes">第二個發現是缺口。江江教練原本想考 Anthropic 官方的架構師認證，才發現只開放給企業合作夥伴，個人不能報名，於是他自己整理了一份個人能考的學習清單，裡面還有微軟和 Hugging Face 的課。官方資源先給企業，一般個人靠講師來補，而講師推的也不只 Claude。</aside>
+</section>
+
+<!-- 9 我自己 -->
+<section class="slide dark">
+  <p class="abs pix label">08 ME AS AUDIENCE</p>
+  <h2 class="abs" style="left:180px;top:250px;width:1560px;font-size:80px;font-weight:900;line-height:1.35">說服我的不是廣告，<br>是同學的<span class="hl">一句推薦</span>。</h2>
+  <div class="abs" style="left:180px;top:600px;width:1560px;display:flex;justify-content:space-between">
+    <div style="width:470px;border-top:2px solid #3A3733;padding-top:28px">
+      <p class="pix mute" style="font-size:24px">01</p>
+      <p style="margin-top:12px;font-size:30px;font-weight:700">剛好需要的功能</p>
+      <p class="mute" style="margin-top:8px;font-size:24px;line-height:1.5"><span class="en">Cowork</span> 不用寫程式，<br>當時別家還沒有</p>
+    </div>
+    <div style="width:470px;border-top:2px solid #3A3733;padding-top:28px">
+      <p class="pix mute" style="font-size:24px">02</p>
+      <p style="margin-top:12px;font-size:30px;font-weight:700">來自信任的人</p>
+      <p class="mute" style="margin-top:8px;font-size:24px;line-height:1.5">看了原本的使用者<br>分享 <span class="en">skills</span>、<span class="en">agents</span></p>
+    </div>
+    <div style="width:470px;border-top:2px solid #D97757;padding-top:28px">
+      <p class="pix hl" style="font-size:24px">03</p>
+      <p style="margin-top:12px;font-size:30px;font-weight:700">體驗傳不了廣告</p>
+      <p class="mute" style="margin-top:8px;font-size:24px;line-height:1.5">好不好用，只有<br>用過的人說得清楚</p>
+    </div>
+  </div>
+  <svg class="critter" style="left:1630px;top:150px;width:130px;height:90px;fill:#D97757" aria-label="像素小怪獸"><use href="#critter"/></svg>
+  <p class="page pix">09 / 11</p>
+  <aside class="notes">作為閱聽人，我自己就是被意見領袖說服的人。我今年從 Gemini 換到 Claude，是因為看了很多使用者分享 skills、agents 和 Cowork，Cowork 不用寫程式，而且當時別家還沒有。這種使用體驗很難靠廣告傳出去，只能靠用過的人說。</aside>
+</section>
+
+<!-- 10 重新設計 -->
+<section class="slide light">
+  <p class="abs pix label">09 REDESIGN</p>
+  <h2 class="abs" style="left:180px;top:260px;width:760px;font-size:72px;font-weight:900;line-height:1.35">從「強者專用」<br>到「<span class="hl">我也做得到</span>」</h2>
+  <p class="abs mute" style="left:180px;top:530px;width:700px;font-size:30px;line-height:1.6">受眾：不寫程式的文組大學生<br>管道：系學會、課程群組、<span class="en">Threads</span></p>
+  <div class="abs card" style="left:1020px;top:230px;width:720px;padding:44px 52px">
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:24px">
+      <svg style="width:60px;height:42px;fill:#C0532D;shape-rendering:crispEdges" aria-hidden="true"><use href="#critter"/></svg>
+      <p class="mute" style="font-size:24px">重新設計的訊息</p>
+    </div>
+    <p style="font-size:44px;font-weight:900;line-height:1.4">不用寫程式，<br>也能用 <span class="en">Claude</span> 做報告。</p>
+    <p class="mute" style="margin-top:20px;font-size:26px;line-height:1.6">90 分鐘中文工作坊：用 <span class="en">Cowork</span><br>把一學期的筆記整理成報告大綱</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+      <span class="chip" style="background:#0D0D0D;color:#F5F4F0">零程式基礎</span>
+      <span class="chip" style="border:1px solid var(--line-l)">帶自己的筆電</span>
+      <span class="chip" style="border:1px solid var(--line-l)">做完帶走成果</span>
+    </div>
+  </div>
+  <p class="abs body" style="left:180px;top:800px;width:1560px">秀成果，不比<span class="hl">誰比較聰明</span>。</p>
+  <p class="page pix">10 / 11</p>
+  <aside class="notes">如果我是傳播者，我會針對不寫程式的文組大學生重新設計訊息：辦一場中文工作坊，用 Cowork 把一學期的筆記整理成報告大綱，在系學會和課程群組宣傳。重點是秀出做得到的成果，而不是比誰比較聰明，把形象從「強者專用」改成「我也做得到」。謝謝大家。</aside>
+</section>
+
+<!-- 11 參考資料 -->
+<section class="slide dark">
+  <p class="abs pix label">REFERENCES</p>
+  <h2 class="abs" style="left:180px;top:180px;font-size:56px;font-weight:900">參考資料</h2>
+  <div class="abs" style="left:180px;top:290px;width:1560px;font-size:21px;line-height:1.5;color:#D9D5CE">
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">aldrich0119. (2026). <i>要如何在大學期間快速判斷同學的認知水平</i> [Threads post]. Threads.【待補：發文日期與網址】</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">9101.suryhphez. (2026, November 22). [Threads post]. Threads. https://www.threads.com/share/BAmH5s_vgp</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">metaissh1t. (2026, November 19). <i>今天 claude 突然有點笨</i> [Threads post]. Threads.【待補：網址】</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">jiang_yude_coach. (2026, December 1). <i>昨天看到有人分享考到 Anthropic 官方的 Claude AI 架構師認證</i> [Threads post]. Threads.【待補：網址】</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Anthropic. (n.d.). <i>Claude Campus Program</i>. https://claude.com/programs/campus</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Axios. (2025, September 18). <i>Anthropic launches first brand campaign for Claude</i>. https://www.axios.com/2025/09/18/anthropic-brand-campaign-claude</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">TechCrunch. (2026, January 12). <i>Anthropic's new Cowork tool offers Claude Code without the code</i>. https://www.techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Famous Campaigns. (2026, February). <i>Claude campaign imagines a dystopian ad-filled future</i>. https://www.famouscampaigns.com/2026/02/claude-campaign-imagines-a-dystopian-ad-filled-future/</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Reworked. (2026, July). <i>OpenAI launches ChatGPT Work</i>. https://reworked.co/digital-workplace/openai-debuts-direct-claude-cowork-competitor-chatgpt-work/</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Bloomberg. (2026, February 20). <i>The surprise hit that made Anthropic into an AI juggernaut</i>. https://www.bloomberg.com/news/articles/2026-02-20/the-surprise-hit-that-made-anthropic-into-an-ai-juggernaut-mlve4nc2</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Cooper, A. (1999). <i>The inmates are running the asylum</i>. Sams.</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Katz, E., &amp; Lazarsfeld, P. F. (1955). <i>Personal influence</i>. Free Press.</p>
+    <p style="margin:0 0 10px;padding-left:44px;text-indent:-44px">Muniz, A. M., Jr., &amp; O'Guinn, T. C. (2001). Brand community. <i>Journal of Consumer Research, 27</i>(4), 412–432. https://doi.org/10.1086/319618</p>
+  </div>
+  <p class="page pix">11 / 11</p>
+  <aside class="notes">（參考資料頁，報告時不用唸。）</aside>
+</section>
+
+</div></div>
+
+<div id="panel"></div>
+<div id="hint">← → 換頁　F 全螢幕　N 講稿</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage'),panel=document.getElementById('panel'),hint=document.getElementById('hint');
+  var i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
+  function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform='scale('+s+')';}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(el,k){el.classList.toggle('active',k===i);});
+    var note=slides[i].querySelector('.notes');
+    panel.innerHTML='<b>NOTES '+String(i+1).padStart(2,'0')+'</b><br>'+(note?note.innerHTML:'');
+    history.replaceState(null,'','#'+(i+1));
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='n'||k==='N'){panel.classList.toggle('open');}
+    else if(k==='f'||k==='F'){
+      if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+      else{document.exitFullscreen&&document.exitFullscreen();}
+    }
+  });
+  document.querySelector('.deck').addEventListener('click',function(e){show(e.clientX>window.innerWidth/2?i+1:i-1);});
+  window.addEventListener('resize',fit);
+  fit();show(i);
+  setTimeout(function(){hint.style.opacity='0';},3500);
+})();
+</script>
+</body>
+</html>
