@@ -2,427 +2,202 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>為什麼用 Claude 的人一定會讓你知道？｜B13106052 黃子芸｜v1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>為什麼用 Claude 的人一定會讓你知道？｜B13106052 黃子芸</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Silkscreen&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;700;900&family=Silkscreen&display=block" rel="stylesheet">
 <style>
-:root{
-  --dark:#0D0D0D; --light:#F5F4F0;
-  --acc:#D97757;      /* Claude 暖橘：深底用 */
-  --acc-l:#C0532D;    /* 同色系調深：米白底用，維持可讀性 */
-  --mute-d:#9C978F; --mute-l:#5E5A54; --line-d:#3A3733; --line-l:#D8D4CC;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;overflow:hidden}
-.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-.stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
-.slide{position:absolute;inset:0;display:none;overflow:hidden;font-family:'Noto Serif TC','Songti TC',serif}
-.slide.active{display:block;animation:in .5s ease both}
-@keyframes in{from{opacity:0}to{opacity:1}}
-.dark{background:var(--dark);color:#FFFFFF}
-.light{background:var(--light);color:var(--dark)}
-.dark .hl{color:var(--acc)} .light .hl{color:var(--acc-l)}
-.en{font-family:'Fraunces','Noto Serif TC',serif}
-.pix{font-family:'Silkscreen','Courier New',monospace;letter-spacing:3px}
-.abs{position:absolute;margin:0}
-.label{left:180px;top:120px;font-size:24px}
-.dark .label,.dark .page,.dark .mute{color:var(--mute-d)} .light .label,.light .page,.light .mute{color:var(--mute-l)}
-.page{position:absolute;right:120px;bottom:72px;font-size:22px;margin:0}
-.body{font-size:40px;font-weight:700;line-height:1.4}
-.src{font-size:22px;line-height:1.5}
-.dark .src{color:var(--mute-d)} .light .src{color:var(--mute-l)}
-.bar{position:absolute;width:6px;background:var(--acc)}
-.critter{position:absolute;shape-rendering:crispEdges}
-p{margin:0}
-.card{background:#FFFFFF;border:1px solid var(--line-l);border-radius:28px}
-.dcard{border:1px solid var(--line-d);border-radius:28px}
-.chip{display:inline-block;padding:8px 18px;border-radius:999px;font-size:24px}
-.rows p{font-size:24px;line-height:1.5;margin-top:14px}
-.rows b{display:inline-block;width:72px;font-weight:700}
-/* 講稿面板 */
-.notes{display:none}
-#panel{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(20,19,17,.96);color:#EDEAE4;
-  font:20px/1.75 'Noto Serif TC',serif;padding:24px 40px 28px;border-top:2px solid var(--acc);display:none;z-index:10}
-#panel.open{display:block}
-#panel b{color:var(--acc);font-family:'Silkscreen',monospace;font-weight:400;letter-spacing:2px;font-size:16px}
-#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);color:#9C978F;font:15px 'Noto Serif TC',serif;
-  background:rgba(0,0,0,.6);padding:8px 18px;border-radius:999px;transition:opacity .8s;z-index:11}
-@page{size:1920px 1080px;margin:0}
-@media print{
-  .slide .a{opacity:1!important;animation:none!important}
-  html,body{overflow:visible;height:auto;background:none}
-  .deck{position:static;display:block}
-  .stage{transform:none!important;width:1920px;height:auto}
-  .slide{display:block!important;position:relative;width:1920px;height:1080px;page-break-after:always;break-after:page;animation:none}
-  #panel,#hint{display:none!important}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.dark .src a{color:#C9C4BC} .light .src a{color:#3F3B36}
-/* Threads 模擬貼文 */
-.th{padding:32px 40px;position:absolute}
-.th-head{display:flex;align-items:center;gap:16px}
-.av{width:56px;height:56px;border-radius:50%;background:#D8D4CC;color:#5E5A54;display:flex;align-items:center;justify-content:center;font:700 24px 'Fraunces',serif}
-.th-name{font:700 24px 'Fraunces','Noto Serif TC',serif}
-.th-time{font-weight:400;color:var(--mute-l);font-size:20px}
-.th-more{margin-left:auto;color:var(--mute-l);font-size:28px}
-.th-body{margin-top:20px;font-size:32px;font-weight:700;line-height:1.5}
-.th-tiers{margin-top:18px;border-left:3px solid var(--line-l);padding-left:20px}
-.th-tiers p{font-size:22px;line-height:1.7}
-.th-tiers b{display:inline-block;width:130px}
-.th-bar{position:absolute;left:40px;right:40px;bottom:28px;display:flex;gap:40px;font-size:22px;color:var(--mute-l);border-top:1px solid var(--line-l);padding-top:18px}
-.th-bar i{font-style:normal;color:var(--dark);font-weight:700}
-.th-bar i.hlv{color:var(--acc-l)}
-/* 時間軸 */
-.tl>div{width:360px}
-.tl .dot{display:block;width:40px;height:40px;border-radius:50%;background:#F5F4F0}
-.tl .dot.on{background:#D97757}
-.tl .yr{margin-top:28px;font-size:44px;font-weight:700}
-.tl .tt{margin-top:10px;font-size:26px;font-weight:700;line-height:1.4}
-.tl .dd{margin-top:10px;font-size:21px;line-height:1.6;color:var(--mute-d)}
-/* SMCR */
-.smcr>div{width:280px;border-top:2px solid var(--line-l);padding-top:20px}
-.smcr>div.cur{border-top-color:var(--acc-l)}
-.smcr .big{font-size:96px;line-height:1}
-.smcr .k{margin-top:16px;font-size:20px;color:var(--mute-l)}
-.smcr .v{margin-top:6px;font-size:28px;font-weight:700;line-height:1.4}
-.smcr .e{margin-top:12px;font-size:21px;line-height:1.6;color:var(--mute-l)}
-/* 理論頁 */
-.portrait{background:#1B1A18;border:1px dashed #3A3733;overflow:hidden}
-.portrait figcaption{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#6E6A63;font-size:24px;line-height:1.7}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
-.mech{border-left:3px solid #3A3733;padding-left:28px}
-.mt{font-size:34px;font-style:italic}
-.mt .mute{font-size:20px;font-style:normal}
-.md{margin-top:12px;font-size:24px;line-height:1.6}
-.mev{margin-top:12px;font-size:22px;line-height:1.6;color:var(--mute-d)}
-/* 我自己 */
-.step{width:480px;border-top:2px solid #3A3733;padding-top:26px}
-.step.on{border-top-color:#D97757}
-.step .pix{font-size:20px}
-.st{margin-top:12px;font-size:32px;font-weight:700}
-.sd{margin-top:12px;font-size:22px;line-height:1.65;color:var(--mute-d)}
-/* 重新設計 */
-.why{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid var(--line-l)}
-.wk{width:80px;flex:none;font-size:24px;font-weight:700;color:var(--acc-l)}
-.wv{font-size:24px;line-height:1.6}
-/* 參考資料 */
-.refs{font-size:19px;line-height:1.5;color:#D9D5CE}
-.refs p{margin:0 0 9px;padding-left:44px;text-indent:-44px}
-.refs a{color:#E8B9A6}
-/* v1 動畫 */
-.slide .a{opacity:0}
+@font-face{font-family:"Cubic 11";src:url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2") format("woff2");font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+.art{display:block;width:1920px;height:1080px}
+.art text{white-space:pre}
+.art a{cursor:pointer}
+.art a:hover text{fill:#fff}
+.art g,.art path,.art text,.art image{transform-box:fill-box}
+/* 共用：文字由下往上浮入 */
+.a{opacity:0}
 .slide.active .a{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.slide.active .breathe{animation:up .6s cubic-bezier(.2,.7,.2,1) both,breathe 3.2s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + .6s)}
-@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.kick{left:180px;top:110px;font-size:24px}
-.ttl{left:180px;top:160px;font-size:60px;font-weight:900;line-height:1.3}
-/* 封面 */
-.chev{left:240px;top:980px;width:54px;height:34px;stroke:var(--acc);stroke-width:6;fill:none}
-.slide.active .chev{animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
-.slide.active .eyes{animation:look 4s steps(1) infinite}
-@keyframes look{0%,30%{transform:translateX(0)}31%,55%{transform:translateX(-1px)}56%,80%{transform:translateX(1px)}81%,100%{transform:translateX(0)}}
-/* 本週 AI */
-.news{position:absolute;padding:16px 28px;border-radius:999px;background:#1E1D1B;border:1px solid var(--line-d);font-size:30px;font-weight:700;white-space:nowrap}
-.news.cl{border-color:var(--acc);color:var(--acc)}
-/* 貼文 */
-.post{position:absolute;background:#fff;border:1px solid var(--line-l);border-radius:24px;padding:28px 34px}
-.post .pb{margin-top:16px;font-size:24px;line-height:1.6;font-weight:700}
-.post .bar2{margin-top:18px;display:flex;gap:30px;font-size:20px;color:var(--mute-l)}
-.reply{position:absolute;background:#fff;border:1px solid var(--line-l);border-radius:20px;padding:18px 24px;font-size:20px;line-height:1.55}
-.reply .th-name{font-size:20px}
-/* 階梯 */
-.rung{position:absolute;left:1180px;width:560px;padding:22px 30px;border-radius:18px;font-size:40px;font-weight:900;background:#fff;border:1px solid var(--line-l)}
-.rung.top{background:var(--dark);color:var(--acc);border-color:var(--dark)}
-/* 跑者 */
-.runner{position:absolute;left:180px;top:450px;width:130px;height:90px;fill:#D97757;shape-rendering:crispEdges}
-.slide.active .runner{animation:run 8s linear both}
-@keyframes run{
-  0%,25%{transform:translate(0,0)}
-  31.25%{transform:translate(560px,0)}
-  62.5%{transform:translate(560px,0)}
-  68.75%{transform:translate(840px,-120px)}
-  75%,100%{transform:translate(1120px,0)}}
-.slide.active .st2{animation:lit .3s ease both;animation-delay:2.5s}
-.slide.active .st3{animation:lit .3s ease both;animation-delay:6s}
-@keyframes lit{to{border-top-color:#D97757}}
-/* 品牌時間軸圖 */
-.ph{position:absolute;top:470px;height:200px;border-radius:14px;overflow:hidden;background:#1E1D1B}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.slide.active .kb img{animation:kb 9s ease-out both}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.tag{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:700 19px 'Fraunces',serif;color:#fff;white-space:nowrap;overflow:hidden}
-.slide.active .type{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid #D97757;animation:type 2.4s steps(40) both,blink .8s step-end infinite;animation-delay:2.2s,0s}
-@keyframes type{to{width:100%}}
-@keyframes blink{50%{border-color:transparent}}
-.brk{position:absolute;top:880px;height:22px;border:2px solid #5E5A54;border-top:none}
-/* 表格 */
-.tb{position:absolute;left:180px;top:330px;width:1560px;border-collapse:collapse;font-size:26px}
-.tb th,.tb td{padding:18px 20px;border-bottom:1px solid var(--line-l);text-align:left;vertical-align:top;line-height:1.5}
-.tb th{font-size:22px;color:var(--mute-l);font-weight:400}
-.arrow{font-size:40px;color:var(--acc);align-self:center}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* 第 1 頁：封面 */
+.slide.active #title{animation:up .8s cubic-bezier(.2,.7,.2,1) .2s both}
+.slide.active #sub{animation:up .8s cubic-bezier(.2,.7,.2,1) .5s both}
+.slide.active #chev{animation:chev 1.6s ease-in-out 1.2s infinite}
+@keyframes chev{0%,100%{transform:none;opacity:.6}50%{transform:translateY(8px);opacity:1}}
+.slide.active #eyes{animation:look 4s steps(1) 1s infinite}
+@keyframes look{0%{transform:none}25%{transform:translateX(-8px)}50%{transform:none}75%{transform:translateX(8px)}}
+/* 第 2 頁：圖示 3 秒內逐一浮入，再呼吸 */
+#s2 .it{opacity:0}
+.slide.active .it{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.slide.active .it:nth-of-type(1){animation-delay:.2s}.slide.active .it:nth-of-type(2){animation-delay:.5s}.slide.active .it:nth-of-type(3){animation-delay:.8s}.slide.active .it:nth-of-type(4){animation-delay:1.1s}.slide.active .it:nth-of-type(5){animation-delay:1.4s}.slide.active .it:nth-of-type(6){animation-delay:1.7s}.slide.active .it:nth-of-type(7){animation-delay:2s}.slide.active .it:nth-of-type(8){animation-delay:2.3s}.slide.active .it:nth-of-type(9){animation-delay:2.6s}.slide.active .it:nth-of-type(10){animation-delay:2.9s}
+.ic{transform-origin:center}
+.slide.active .ic{animation:breathe 3s ease-in-out 3.4s infinite}
+.slide.active .it:nth-of-type(even) .ic{animation-delay:4.4s}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* 第 4 頁：階梯線畫出來，名字從 Copilot 往上 4 秒內出現 */
+.draw{stroke-dasharray:1300;stroke-dashoffset:1300}
+.slide.active .draw{animation:draw 3.6s linear .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* 第 5 頁：小怪獸停 2 秒 → 0.5 秒跑到第 2 步 → 停 2.5 秒 → 跳到第 3 步 → 停住 */
+.slide.active #runner{animation:run 5.5s linear both}
+@keyframes run{0%,36.4%{transform:none}45.5%,90.9%{transform:translateX(560px)}100%{transform:translateX(1120px)}}
+.slide.active #runner .hop{animation:hop 5.5s linear both}
+@keyframes hop{0%,90.9%{transform:none}95.5%{transform:translateY(-70px)}100%{transform:none}}
+#s5.active .l1{animation:leg1 5.5s steps(1) both}#s5.active .l2{animation:leg2 5.5s steps(1) both}
+@keyframes leg1{0%{transform:none}37%{transform:translateY(-8px)}39%{transform:none}41%{transform:translateY(-8px)}43%{transform:none}}
+@keyframes leg2{0%{transform:none}38%{transform:translateY(-8px)}40%{transform:none}42%{transform:translateY(-8px)}44%{transform:none}}
+.st2,.st3{opacity:0}
+.slide.active .st2{animation:up .5s ease 2.4s both}
+.slide.active .st3{animation:up .5s ease 5.4s both}
+/* 第 6 頁：照片慢慢推近 */
+.ph image{transform-origin:center}
+.slide.active .ph image{animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+/* 第 8、9、11 頁：小圖示輕微浮動 */
+.slide.active .tl{animation:float 3.2s ease-in-out infinite}
+.slide.active .tl:nth-of-type(2n){animation-delay:-1.6s}
+@keyframes float{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+.slide.active .bob{animation:float 2.4s ease-in-out infinite}
+/* 手機提示 */
+#hint{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);font:500 13px/1.4 "Noto Sans TC",sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none}
+#hint.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.slide,.slide.active{transition:none}.slide.active *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="critter" viewBox="0 0 13 9">
-    <rect x="1" y="0" width="11" height="6"/><rect x="0" y="2" width="1" height="2"/><rect x="12" y="2" width="1" height="2"/>
-    <rect x="2" y="6" width="1" height="3"/><rect x="4" y="6" width="1" height="3"/><rect x="8" y="6" width="1" height="3"/><rect x="10" y="6" width="1" height="3"/>
-    <rect x="3" y="1" width="1" height="2" class="eye"/><rect x="9" y="1" width="1" height="2" class="eye"/>
-  </symbol>
-</svg>
-<div class="deck"><div class="stage" id="stage">
-
-<!-- 01 封面 -->
-<section class="slide dark">
-  <p class="abs pix label a">INFORMATION COMMUNICATION</p>
-  <div class="bar a" style="left:180px;top:300px;height:240px;--d:.1s"></div>
-  <h1 class="abs a" style="left:240px;top:300px;width:1120px;font-size:96px;font-weight:900;line-height:1.25;--d:.2s">為什麼用 <span class="hl en">Claude</span> 的人<br>一定會讓你知道？</h1>
-  <p class="abs mute a" style="left:240px;top:580px;font-size:40px;--d:.5s">Claude 的品牌行銷與身分標籤</p>
-  <p class="abs a" style="left:240px;top:800px;font-size:32px;font-weight:700;--d:.7s"><span class="en">B13106052</span>　黃子芸</p>
-  <p class="abs mute a" style="left:240px;top:852px;font-size:24px;--d:.8s">行銷傳播取徑</p>
-  <svg class="critter a" viewBox="0 0 13 9" style="left:1400px;top:380px;width:390px;height:270px;fill:#D97757;--d:.4s" aria-label="像素小怪獸">
-    <rect x="1" y="0" width="11" height="6"/><rect x="0" y="2" width="1" height="2"/><rect x="12" y="2" width="1" height="2"/>
-    <rect x="2" y="6" width="1" height="3"/><rect x="4" y="6" width="1" height="3"/><rect x="8" y="6" width="1" height="3"/><rect x="10" y="6" width="1" height="3"/>
-    <g class="eyes" style="fill:#0D0D0D"><rect x="3" y="1" width="1" height="2"/><rect x="9" y="1" width="1" height="2"/></g>
-  </svg>
-  <svg class="abs chev" viewBox="0 0 54 34"><polyline points="4,4 27,28 50,4"/></svg>
-  <p class="page pix">01 / 12</p>
-</section>
-
-<!-- 02 本週 AI 大事 -->
-<section class="slide dark">
-  <p class="abs pix kick a" style="color:var(--acc)">THIS WEEK IN AI</p>
-  <p class="abs ttl a" style="--d:.1s">本週 AI 大事</p>
-  <span class="news breathe" style="left:180px;top:360px;--d:.3s">Nano Banana 3</span>
-  <span class="news cl breathe" style="left:620px;top:330px;--d:.55s">Claude Duet 開放臺灣</span>
-  <span class="news breathe" style="left:1180px;top:370px;--d:.8s">YouTube 新字幕模型</span>
-  <span class="news cl breathe" style="left:300px;top:520px;--d:1.05s">Claude 不幫你破解加密</span>
-  <span class="news breathe" style="left:900px;top:540px;--d:1.3s">Chrome Gemini Skills</span>
-  <span class="news cl breathe" style="left:1380px;top:520px;--d:1.55s">Claude Explore 分享作品</span>
-  <span class="news breathe" style="left:180px;top:700px;--d:1.8s">Meta Muse Ember 1.1</span>
-  <span class="news breathe" style="left:640px;top:720px;--d:2.05s">Codex 抓到 .NET 漏洞</span>
-  <span class="news breathe" style="left:1180px;top:700px;--d:2.3s">Gemini 代理全球開放</span>
-  <span class="news breathe" style="left:560px;top:880px;--d:2.55s">微軟呼籲 AI 安全立法</span>
-  <p class="page pix">02 / 12</p>
-</section>
-
-<!-- 03 事件：兩則貼文 -->
-<section class="slide light">
-  <p class="abs pix kick a">01 THE EVENT</p>
-  <p class="abs ttl a" style="--d:.1s">「用哪個 AI」變成使用者能力指標</p>
-  <div class="post a" style="left:180px;top:290px;width:760px;--d:.3s">
-    <div class="th-head"><span class="av">a</span><span class="th-name">aldrich0119 <span class="th-time">11/26/26</span></span></div>
-    <p class="pb">要如何在大學期間快速判斷同學的認知水平<br>直接問他平常用什麼 AI 工具就好<br><br>如果他說的是 Codex、Claude code、Grok<br>相信我 分組一定要跟他 all pass 跟喝水一樣<br><br>如果他用的是 Gemini、ChatGPT、NotebookLM<br>那你可能還要斟酌一下<br><br>但如果他說最常用的是 Meta AI 的話 那恭喜你<br>第一節課請直接坐到他旁邊<br>你會找到大學生涯乃至未來幾年寶藏級別的貴人</p>
-    <div class="bar2"><span>♡ <b>6.9K</b></span><span>○ 187</span><span>↻ 185</span><span>➤ 1.3L</span></div>
-  </div>
-  <div class="post a" style="left:980px;top:290px;width:760px;--d:.9s">
-    <div class="th-head"><span class="av">9</span><span class="th-name">9101.suryhphez <span class="th-time">11/22/26</span></span></div>
-    <p class="pb">Gemini 使用者：我問一下 AI<br>GPT 使用者：我問一下 AI<br>Claude 使用者：我問一下 <span class="hl">Claude</span><br><br>Claude 使用者一定會讓你知道他用 Claude</p>
-    <div class="bar2"><span>♡ <b>3.8K</b></span><span>○ 92</span><span>↻ 72</span><span>➤ 337</span></div>
-  </div>
-  <div class="reply a" style="left:980px;top:690px;width:370px;--d:1.6s"><span class="th-name">murphy1995721</span><br>真正的 claude 使用者：<br>- 我讓 opus 評估一下<br>- 我問一下 sonnet<br>- haiku 你幫我把這份文件整理下</div>
-  <div class="reply a" style="left:1370px;top:690px;width:370px;--d:2s"><span class="th-name">gn612732</span><br>警察在犯罪現場採證，依據地上的腳印研判犯人身高約178，旁邊的大垃圾桶突然傳來聲音：<br>「180，平常用claude ultra。」</div>
-  <p class="page pix">03 / 12</p>
-</section>
-
-<!-- 04 品牌階梯 -->
-<section class="slide light">
-  <p class="abs pix kick a">02 THE LADDER</p>
-  <p class="abs ttl a" style="--d:.1s">品牌階梯的形成</p>
-  <div class="post a" style="left:180px;top:300px;width:860px;--d:.2s">
-    <div class="th-head"><span class="av">m</span><span class="th-name">metaissh1t <span class="th-time">› AI　11/19/26</span></span></div>
-    <p class="pb">今天 claude 突然有點笨<br>忍不住對他使用 AI 界的最高羞辱</p>
-    <p class="pb" style="font-size:34px;margin-top:22px;border-left:4px solid var(--acc-l);padding-left:20px">你不要胡亂推理，搞得自己像GPT</p>
-    <div class="bar2"><span>♡ <b>6.2K</b></span><span>○ 133</span><span>↻ 46</span><span>➤ 202</span><span>200K views</span></div>
-  </div>
-  <div class="reply a" style="left:180px;top:720px;width:860px;--d:.5s"><span class="th-name">作者置頂</span>　♡ 594<br>你今天很 Gemini 才是真正的精神攻擊，還好沒直接喊他 Siri</div>
-  <div class="reply a" style="left:180px;top:840px;width:860px;--d:.7s"><span class="th-name">mic•••••</span>　♡ 161<br>看來 gemini 才是大家心中的冠軍</div>
-  <div class="rung a" style="top:820px;--d:1s;color:var(--mute-l)">Copilot・Siri・豆包</div>
-  <div class="rung a" style="top:660px;--d:1.8s">Gemini</div>
-  <div class="rung a" style="top:500px;--d:2.6s">GPT</div>
-  <div class="rung top a" style="top:340px;--d:3.4s">Claude</div>
-  <p class="page pix">04 / 12</p>
-</section>
-
-<!-- 05 閱聽人反思 -->
-<section class="slide dark">
-  <p class="abs pix kick a" style="color:var(--acc)">03 ME AS AUDIENCE</p>
-  <p class="abs ttl a" style="--d:.1s">我轉換工具的例子⋯</p>
-  <svg class="runner" viewBox="0 0 13 9" aria-hidden="true"><rect x="1" y="0" width="11" height="6"/><rect x="0" y="2" width="1" height="2"/><rect x="12" y="2" width="1" height="2"/><rect x="2" y="6" width="1" height="3"/><rect x="4" y="6" width="1" height="3"/><rect x="8" y="6" width="1" height="3"/><rect x="10" y="6" width="1" height="3"/><rect x="3" y="1" width="1" height="2" fill="#0D0D0D"/><rect x="9" y="1" width="1" height="2" fill="#0D0D0D"/></svg>
-  <div class="abs step on a" style="left:180px;top:580px;--d:.2s"><p class="pix" style="color:var(--acc)">01 接觸</p><p class="st">看到使用者分享</p><p class="sd">社群上有使用者分享 skills、agents 與 Cowork 的用法</p></div>
-  <div class="abs step st2 a" style="left:740px;top:580px;--d:.3s"><p class="pix" style="color:var(--acc)">02 評估</p><p class="st">符合個人需求</p><p class="sd">Cowork 不用寫程式（2026.01 上線）<br>OpenAI 同類產品晚了半年</p></div>
-  <div class="abs step st3 a" style="left:1300px;top:580px;--d:.4s"><p class="pix" style="color:var(--acc)">03 採用</p><p class="st">從 Gemini 換到 <span class="hl en">Claude</span></p><p class="sd">使用者選擇信任來自真的用過、<br>做出成果的人</p></div>
-  <p class="page pix">05 / 12</p>
-</section>
-
-<!-- 06 公司端 -->
-<section class="slide dark">
-  <p class="abs pix kick a" style="color:var(--acc)">04 THE BRAND</p>
-  <p class="abs ttl a" style="font-size:52px;--d:.1s">模型最強不就好了嗎？為什麼 AI 工具還要宣傳？</p>
-  <div class="abs a" style="left:180px;top:300px;width:360px;--d:.3s"><p class="en" style="font-size:40px;font-weight:700">2025.09</p><p style="font-size:26px;font-weight:700;margin-top:6px">首支品牌廣告</p></div>
-  <div class="abs a" style="left:580px;top:300px;width:360px;--d:.7s"><p class="en" style="font-size:40px;font-weight:700">2026.01</p><p style="font-size:26px;font-weight:700;margin-top:6px">Cowork 上線</p></div>
-  <div class="abs a" style="left:980px;top:300px;width:360px;--d:1.1s"><p class="en" style="font-size:40px;font-weight:700">2026.02</p><p style="font-size:26px;font-weight:700;margin-top:6px">超級盃廣告</p></div>
-  <div class="abs a" style="left:1380px;top:300px;width:360px;--d:1.5s"><p style="font-size:40px;font-weight:700">台北</p><p style="font-size:26px;font-weight:700;margin-top:6px">社群工作坊</p></div>
-  <div class="ph kb a" style="left:180px;width:360px;--d:.4s"><img src="assets/keep-thinking.jpg" alt="Keep thinking 戶外看板"><div class="tag">Keep thinking</div></div>
-  <div class="ph kb a" style="left:580px;width:360px;--d:.8s"><img src="assets/cowork.jpg" alt="Cowork 產品畫面"></div>
-  <div class="ph kb a" style="left:980px;width:360px;--d:1.2s"><img src="assets/superbowl.jpg" alt="超級盃廣告畫面"><div class="tag"><span class="type">Ads are coming to AI. But not to Claude.</span></div></div>
-  <div class="ph kb a" style="left:1380px;width:172px;--d:1.6s"><img src="assets/meetup-taipei.jpg" alt="Meetup Taipei 現場"></div>
-  <div class="ph kb a" style="left:1568px;width:172px;--d:1.7s"><img src="assets/luma-0314.jpg" alt="Luma 活動封面"></div>
-  <div class="abs a" style="left:1380px;top:690px;width:172px;--d:1.8s"><p style="font-size:20px;font-weight:700">Meetup Taipei</p><p class="mute" style="font-size:17px;line-height:1.45;margin-top:6px">2025.12.30<br>Anthropic 贊助<br>報名爆滿，換到 200+ 人場地</p></div>
-  <div class="abs a" style="left:1568px;top:690px;width:172px;--d:1.9s"><p style="font-size:20px;font-weight:700">Luma</p><p class="mute" style="font-size:17px;line-height:1.45;margin-top:6px">2026.03.14<br>Claude Code for Everyone<br>3 個場地分流</p></div>
-  <div class="brk a" style="left:180px;width:1160px;--d:2.1s"></div><p class="abs mute a" style="left:180px;top:920px;width:1160px;text-align:center;font-size:24px;--d:2.1s">美國：廣告＋媒體宣傳</p>
-  <div class="brk a" style="left:1380px;width:360px;--d:2.2s"></div><p class="abs mute a" style="left:1380px;top:920px;width:360px;text-align:center;font-size:24px;--d:2.2s">台灣：產品＋社群</p>
-  <p class="page pix">06 / 12</p>
-</section>
-
-<!-- 07 SMCR+E -->
-<section class="slide light">
-  <p class="abs pix kick a">05 SMCR + E</p>
-  <div class="abs smcr" style="left:180px;top:200px;display:flex;gap:40px">
-    <div class="a" style="--d:.2s"><p class="big en">S</p><p class="k">傳播者</p><p class="v">Anthropic</p><p class="e">官方強調的是工作與寫程式能力</p></div>
-    <div class="a" style="--d:.5s"><p class="big en">M</p><p class="k">訊息</p><p class="v">Claude<br>能把事做好</p><p class="e">品牌廣告、產品、校園與社群計畫</p></div>
-    <div class="a" style="--d:.8s"><p class="big en">C</p><p class="k">管道</p><p class="v">使用者社群貼文</p><p class="e">講師、學生轉述<br>貼文 A 私下分享 922 次</p></div>
-    <div class="a" style="--d:1.1s"><p class="big en">R</p><p class="k">接收者</p><p class="v">大學生</p><p class="e">情境是「分組」<br>回覆者多為學生</p></div>
-    <div class="cur a" style="--d:1.4s"><p class="big en hl">E</p><p class="k">效果</p><p class="v">能力標籤</p><p class="e">用什麼 AI 被拿來<br>判斷「認知水平」</p></div>
-  </div>
-  <div class="abs a" style="left:180px;top:800px;width:1560px;display:flex;gap:36px;font-size:30px;font-weight:700;--d:1.9s">
-    <span><span class="mute" style="font-size:22px;font-weight:400">官方說</span><br>「Claude 適合寫程式」</span><span class="arrow">→</span>
-    <span><span class="mute" style="font-size:22px;font-weight:400">使用者轉述</span><br>社群貼文、分組</span><span class="arrow">→</span>
-    <span><span class="mute" style="font-size:22px;font-weight:400">受眾聽到</span><br><span class="hl">「用 Claude 的人比較聰明」</span></span>
-  </div>
-  <p class="page pix">07 / 12</p>
-</section>
-
-<!-- 08 理論 -->
-<section class="slide dark">
-  <p class="abs pix kick a" style="color:var(--acc)">06 THEORY</p>
-  <p class="abs ttl a" style="--d:.1s">Claude 的錨點：會寫程式的技術菁英</p>
-  <div class="abs mech a" style="left:180px;top:340px;width:740px;--d:.3s"><p class="mt en">01 主要客戶 → 開發者</p><p class="mute" style="font-size:20px;margin-top:6px">Primary persona・Cooper (1999)</p><p class="md">主打 Claude Code・認證只給企業夥伴・台北活動以開發者為主</p></div>
-  <div class="abs mech a" style="left:1000px;top:340px;width:740px;--d:.7s"><p class="mt en">02 兩級理論 → 社群講師</p><p class="mute" style="font-size:20px;margin-top:6px">Two-step flow・Katz &amp; Lazarsfeld (1955)</p><p class="md">被講師與技術學生轉述、放大</p></div>
-  <div class="abs" style="left:180px;top:700px;width:1560px;display:flex;align-items:center;gap:40px">
-    <div class="dcard a" style="padding:28px 40px;--d:1.1s"><p style="font-size:34px;font-weight:700" class="hl en">Anthropic</p></div><span class="arrow a" style="--d:1.4s">→</span>
-    <div class="dcard a" style="padding:28px 40px;--d:1.7s"><p style="font-size:34px;font-weight:700">自媒體講師</p><p class="mute" style="font-size:20px;margin-top:6px">1.03 萬–5.16 萬追蹤</p></div><span class="arrow a" style="--d:2s">→</span>
-    <div class="dcard a" style="padding:28px 40px;--d:2.3s"><p style="font-size:34px;font-weight:700">一般學生</p><p class="mute" style="font-size:20px;margin-top:6px">私訊分享・分組</p></div>
-  </div>
-  <p class="page pix">08 / 12</p>
-</section>
-
-<!-- 09 發文者比較 -->
-<section class="slide light">
-  <p class="abs pix kick a">07 WHO SHARES</p>
-  <p class="abs ttl a" style="--d:.1s">社群發文者分類觀察</p>
-  <table class="tb a" style="--d:.3s">
-    <tr><th></th><th>TYPE A</th><th>TYPE B</th><th>TYPE C</th></tr>
-    <tr><th></th><td style="font-size:32px;font-weight:900">技術學生</td><td style="font-size:32px;font-weight:900">自媒體講師<br><span class="mute" style="font-size:20px;font-weight:400">1 萬–5 萬人</span></td><td style="font-size:32px;font-weight:900">一般使用者</td></tr>
-    <tr><th>形象</th><td>學程式、解資安題目</td><td>AI 講師、前品牌行銷</td><td>文組學生、上班族</td></tr>
-    <tr><th>目的</th><td>記錄學習、找同好</td><td>經營個人品牌、開課</td><td>在回覆區附和或反駁</td></tr>
-    <tr><th>能力</th><td>基礎程式能力</td><td>懂應用，不一定寫程式</td><td>不寫程式</td></tr>
-    <tr><th>品牌</th><td>成果分享、工具提到</td><td class="hl" style="font-weight:700">寫進個人主頁標籤</td><td>很少說出品牌名</td></tr>
-  </table>
-  <p class="page pix">09 / 12</p>
-</section>
-
-<!-- 10 資源缺口 -->
-<section class="slide light">
-  <p class="abs pix kick a">08 THE GAP</p>
-  <p class="abs ttl a" style="--d:.1s">官方資源都給企業，個人只好去找講師</p>
-  <div class="abs" style="left:180px;top:330px;display:flex;gap:40px">
-    <div class="card a" style="width:480px;padding:32px;--d:.3s"><p class="pix" style="color:var(--acc-l)">01 官方</p><p class="st">資源傾斜企業</p><p class="wv" style="margin-top:12px">・架構師認證：據講師貼文，只開放企業合作夥伴<br>・校園計畫：2026 秋季申請已截止<br>・個人：只剩免費線上課程</p></div>
-    <div class="card a" style="width:480px;padding:32px;--d:.8s"><p class="pix" style="color:var(--acc-l)">02 個人</p><p class="st">學習出現缺口</p><p class="wv" style="margin-top:12px">・想考官方認證的個人無法報名</p></div>
-    <div class="card a" style="width:480px;padding:32px;--d:1.3s"><p class="pix" style="color:var(--acc-l)">03 講師</p><p class="st">自媒體講師補位</p><p class="wv" style="margin-top:12px">・改發「個人能考」的學習清單<br>・清單 4 項中只有 1 項是 Claude</p></div>
-  </div>
-  <div class="abs a" style="left:180px;top:780px;display:flex;gap:20px;align-items:center;font-size:24px;--d:1.8s">
-    <span class="mute">講師清單</span><span class="chip" style="background:var(--dark);color:var(--acc)">Claude 官方課程</span><span class="chip card">微軟 AI-900</span><span class="chip card">Hugging Face Agents</span><span class="chip card">LangChain Academy</span>
-  </div>
-  <p class="page pix">10 / 12</p>
-</section>
-
-<!-- 11 重新設計 -->
-<section class="slide light">
-  <p class="abs pix kick a">09 REDESIGN</p>
-  <p class="abs ttl a" style="--d:.1s">把訊息改成「你也做得到」</p>
-  <div class="abs" style="left:180px;top:320px;width:820px">
-    <div class="why a" style="--d:.3s"><span class="wk">受眾</span><span class="wv">不寫程式的大學生<br><span class="mute" style="font-size:20px">第 9 頁：一般使用者目前缺席</span></span></div>
-    <div class="why a" style="--d:.5s"><span class="wk">管道</span><span class="wv">講師合作＋系學會、課程群組<br><span class="mute" style="font-size:20px">第 8 頁：沿用兩級傳播</span></span></div>
-    <div class="why a" style="--d:.7s"><span class="wk">訊息</span><span class="wv">展示具體成果，不比誰聰明<br><span class="mute" style="font-size:20px">第 4 頁：避免再強化品牌階級</span></span></div>
-    <div class="why a" style="--d:.9s"><span class="wk">評估</span><span class="wv">非資訊科系報名比例<br>活動後是否出現「我也做得到」的貼文</span></div>
-  </div>
-  <div class="card a" style="position:absolute;left:1080px;top:320px;width:660px;padding:40px;--d:1.3s">
-    <p class="mute" style="font-size:20px">重新設計的訊息（示意）</p>
-    <p style="font-size:44px;font-weight:900;line-height:1.35;margin-top:16px">不用寫程式，<br>也能用 <span class="hl en">Claude</span> 做報告。</p>
-    <p class="wv" style="margin-top:20px">90 分鐘中文工作坊<br>用 Cowork 把一學期的筆記整理成報告大綱</p>
-    <p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><span class="chip card">零程式基礎</span><span class="chip card">帶自己的筆電</span><span class="chip card">做完帶走成果</span></p>
-  </div>
-  <p class="page pix">11 / 12</p>
-</section>
-
-<!-- 12 參考資料 -->
-<section class="slide dark">
-  <p class="abs pix kick" style="color:var(--acc)">REFERENCES</p>
-  <p class="abs ttl" style="font-size:48px">參考資料</p>
-  <div class="abs refs" style="left:180px;top:260px;width:760px">
-    <p class="mute" style="text-indent:0;padding:0;margin-bottom:12px">Threads 貼文</p>
-    <p>9101.suryhphez. (2026, November 22). [Threads post]. Threads. <a href="https://www.threads.com/share/BAmH5s_vgp">https://www.threads.com/share/BAmH5s_vgp</a></p>
-    <p>aldrich0119. (2026, November 26). 要如何在大學期間快速判斷同學的認知水平 [Threads post]. Threads. <a href="https://www.threads.com/share/_z_vs9ahZ">https://www.threads.com/share/_z_vs9ahZ</a></p>
-    <p>metaissh1t. (2026, November 19). 今天 claude 突然有點笨 [Threads post]. Threads. <a href="https://www.threads.com/share/BAT5gp-8ak">https://www.threads.com/share/BAT5gp-8ak</a></p>
-    <p>jiang_yude_coach. (2026, December 1). 昨天看到有人分享考到 Anthropic 官方的 Claude AI 架構師認證 [Threads post]. Threads. <a href="https://www.threads.com/share/BAWFR9FtJu">https://www.threads.com/share/BAWFR9FtJu</a></p>
-    <p class="mute" style="text-indent:0;padding:0;margin:18px 0 12px">理論</p>
-    <p>Berlo, D. K. (1960). <i>The process of communication</i>. Holt, Rinehart and Winston.</p>
-    <p>Cooper, A. (1999). <i>The inmates are running the asylum</i>. Sams.</p>
-    <p>Katz, E., &amp; Lazarsfeld, P. F. (1955). <i>Personal influence</i>. Free Press.</p>
-  </div>
-  <div class="abs refs" style="left:1000px;top:260px;width:760px">
-    <p class="mute" style="text-indent:0;padding:0;margin-bottom:12px">新聞與官方資料</p>
-    <p>Axios. (2025, September 18). Anthropic launches first brand campaign for Claude. <a href="https://www.axios.com/2025/09/18/anthropic-brand-campaign-claude">https://www.axios.com/2025/09/18/anthropic-brand-campaign-claude</a></p>
-    <p>TechCrunch. (2026, January 12). Anthropic's new Cowork tool offers Claude Code without the code. <a href="https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/">https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/</a></p>
-    <p>TechCrunch. (2026, February 4). Sam Altman got exceptionally testy over Claude Super Bowl ads. <a href="https://techcrunch.com/2026/02/04/sam-altman-got-exceptionally-testy-over-claude-super-bowl-ads">https://techcrunch.com/2026/02/04/sam-altman-got-exceptionally-testy-over-claude-super-bowl-ads</a></p>
-    <p>Reworked. (2026, July). OpenAI launches ChatGPT Work. <a href="https://reworked.co/digital-workplace/openai-debuts-direct-claude-cowork-competitor-chatgpt-work/">https://reworked.co/digital-workplace/openai-debuts-direct-claude-cowork-competitor-chatgpt-work/</a></p>
-    <p>Anthropic. (n.d.). Claude Campus Program. <a href="https://claude.com/programs/campus">https://claude.com/programs/campus</a></p>
-    <p>Claude Community Events. (2026). Claude Code Meetup Taipei [Event page]. Luma. <a href="https://luma.com/znau3s6w">https://luma.com/znau3s6w</a></p>
-    <p>Claude Community Events. (2026). Taipei | Code with Claude Workshop [Event page]. Luma. <a href="https://luma.com/claude-u8gm">https://luma.com/claude-u8gm</a></p>
-    <p>Claude Community Events. (2026). Taipei | Claude Code for Everyone [Event page]. Luma. <a href="https://luma.com/claude-taipei-2">https://luma.com/claude-taipei-2</a></p>
-  </div>
-  <p class="page pix">12 / 12</p>
-</section>
-
-</div></div>
-
-<div id="panel"></div>
-<div id="hint">← → 換頁　F 全螢幕</div>
-
+<div id="stage">
+<section class="slide" id="s1" aria-label="第 1 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g id="01 封面" clip-path="url(#clip0_5_2)"><rect width="1920" height="1080" fill="#D97757"/><text id="pg" fill="#0D0D0D" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">01 / 12</tspan></text><path opacity="0.2" d="M128 7.9C128 4.1 131.1 1 135 1H2086C2089.8 1 2093 4.1 2093 8V826C2093 829.8 2089.8 833 2086 833H232C174.5 833 128 786.4 128 729V7.9Z" fill="white"/><path d="M172 -47C172 -50.8 175.1 -54 179 -54H2098C2101.8 -54 2105 -50.8 2105 -47V782C2105 785.8 2101.8 789 2098 789H253C208.2 789 172 752.7 172 708V-47Z" fill="#EFEEE5"/><g id="card" opacity="0.4"><use href="#stroke0_5_2" fill="white"/><mask id="stroke1_5_2" maskUnits="userSpaceOnUse" x="306" y="391" width="1614" height="401" fill="black"><rect fill="white" x="306" y="391" width="1614" height="401"/><use href="#stroke0_5_2"/></mask><path d="M306 486C306 433.5 348.5 391 401 391H1908C1914.6 391 1920 396.3 1920 403C1920 401.8 1916.8 401 1913 401H401C354 401 316 439 316 486H306ZM1920 792H311H1920ZM318 792C311.3 792 306 786.6 306 780V486C306 433.5 348.5 391 401 391V401C354 401 316 439 316 486V785C316 788.8 316.8 792 318 792ZM1920 396V792V396Z" fill="black" fill-opacity="0.2" mask="url(#stroke1_5_2)"/></g><g id="title"><text fill="#141312" font-family="Cubic 11" font-size="64"><tspan x="447" y="574">為什麼用 </tspan><tspan x="1118.8" y="574">的人一定會讓你知道？</tspan></text><text id="tclaude" fill="#D97757" font-family="Cubic 11" font-size="128"><tspan x="745.5" y="574">Claude</tspan></text></g><text id="sub" fill="#9C978F" font-family="Noto Sans TC" font-size="48"><tspan x="452" y="704.9">Claude 的品牌行銷與身分標籤</tspan></text><g id="byline"><text fill="#0D0D0D" font-family="Noto Sans TC" font-size="24" font-weight="500" letter-spacing="1px"><tspan x="1464" y="752.1">B13106052 黃子芸</tspan></text><text fill="#0D0D0D" font-family="Noto Sans TC" font-size="24" font-weight="500" letter-spacing="1px"><tspan x="1740" y="752.1">行銷傳播取徑</tspan></text></g><text id="kicker" fill="#BDB7AD" font-family="Silkscreen" font-size="32" letter-spacing="3px"><tspan x="507" y="196.9">INFORMATION COMMUNICATION</tspan></text><g id="logo"><path d="M316.1 222L346 205.3L346.5 203.8L346 203H344.5L339.5 202.7L322.4 202.2L307.6 201.6L293.2 200.8L289.6 200.1L286.2 195.6L286.6 193.4L289.6 191.3L294 191.7L303.6 192.4L318 193.4L328.5 194L344 195.6H346.5L346.8 194.6L346 194L345.3 193.4L330.4 183.2L314.2 172.6L305.7 166.4L301.2 163.3L298.9 160.4L297.9 154L302 149.4L307.6 149.8L309 150.1L314.7 154.5L326.7 163.9L342.5 175.5L344.8 177.4L345.8 176.7L345.9 176.3L344.8 174.5L336.3 159.1L327.2 143.3L323.1 136.7L322 132.8C321.6 131.2 321.3 129.9 321.3 128.2L326 121.8L328.6 121L335 121.8L337.6 124.1L341.5 133.1L347.9 147.2L357.7 166.4L360.6 172.1L362.2 177.4L362.7 179H363.7V178L364.5 167.2L366 154L367.5 136.9L368 132.1L370.4 126.3L375.1 123.2L378.8 124.9L381.9 129.3L381.5 132.1L379.7 143.8L376.1 162.2L373.8 174.5H375.1L376.7 172.9L382.9 164.7L393.4 151.6L398 146.4L403.4 140.7L406.9 137.9H413.4L418.2 145.1L416.1 152.5L409.3 161L403.7 168.3L395.7 179L390.8 187.7L391.2 188.4L392.4 188.3L410.5 184.4L420.3 182.6L431.9 180.6L437.2 183.1L437.8 185.6L435.7 190.7L423.2 193.7L408.6 196.7L386.8 201.8L386.6 202L386.8 202.5L396.7 203.4L400.9 203.6H411.1L430.3 205L435.3 208.3L438.2 212.3L437.8 215.5L430 219.4L419.7 216.9L395.4 211.1L387.1 209.1H386V209.8L392.9 216.5L405.6 228L421.5 242.8L422.3 246.4L420.3 249.3L418.1 249L404.1 238.5L398.7 233.8L386.6 223.5H385.7V224.5L388.5 228.7L403.4 251L404.1 257.9L403.1 260.1L399.2 261.4L395 260.7L386.2 248.4L377.3 234.7L370 222.3L369.2 222.9L364.9 268.8L362.9 271.2L358.3 273L354.4 270.1L352.4 265.3L354.4 256L356.9 243.8L358.9 234.1L360.7 222L361.8 218L361.7 217.7L360.8 217.9L351.7 230.3L337.9 249L327 260.7L324.4 261.7L319.8 259.4L320.3 255.2L322.8 251.5L337.9 232.2L347 220.3L352.9 213.4L352.9 212.4L352.5 212.4L312.4 238.6L305.2 239.5L302.1 236.6L302.5 231.9L304 230.3L316.1 222Z" fill="#D97757"/></g><g id="critter"><g><path d="M533.8 301H422.1V360.9H533.8V301Z" fill="#D97757"/><path d="M422.1 320.9H412V340.9H422.1V320.9Z" fill="#D97757"/><path d="M544 320.9H533.8V340.9H544V320.9Z" fill="#D97757"/><path class="lg l1" d="M442.4 360.9H432.3V390.9H442.4V360.9Z" fill="#D97757"/><path class="lg l2" d="M462.7 360.9H452.6V390.9H462.7V360.9Z" fill="#D97757"/><path class="lg l1" d="M503.3 360.9H493.2V390.9H503.3V360.9Z" fill="#D97757"/><path class="lg l2" d="M523.6 360.9H513.5V390.9H523.6V360.9Z" fill="#D97757"/></g><g id="eyes"><path d="M452.6 310.9H442.4V330.9H452.6V310.9Z" fill="#0D0D0D"/><path d="M513.5 310.9H503.3V330.9H513.5V310.9Z" fill="#0D0D0D"/></g></g><g id="chev"><path d="M1150 679L1160 689L1170 679" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" stroke="#9C978F"/></g></g><defs><clipPath id="clip0_5_2"><rect width="1920" height="1080" fill="white"/></clipPath><path id="stroke0_5_2" d="M311 486C311 436.2 351.2 396 401 396H1913C1916.8 396 1920 399.1 1920 403V785C1920 788.8 1916.8 792 1913 792H318C314.1 792 311 788.8 311 785V486Z"/></defs></svg></section>
+<section class="slide" id="s2" aria-label="第 2 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#0D0D0D"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">02 / 12</tspan></text><text id="hd" fill="#F2F0EB" font-family="Silkscreen" font-size="112"><tspan x="442" y="584.1">THIS WEEK IN AI</tspan></text>
+<g class="it"><g class="ic"><rect x="301" y="111" width="188" height="188" rx="44.6" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><g clip-path="url(#clip0_21_2)"><path d="M361 223.4L383 211.1L383.3 210L383 209.4H381.9L378.2 209.2L365.6 208.8L354.7 208.4L344.1 207.8L341.5 207.3L339 203.9L339.2 202.3L341.5 200.8L344.7 201.1L351.8 201.6L362.4 202.3L370.1 202.8L381.5 203.9H383.3L383.6 203.2L383 202.8L382.5 202.3L371.5 194.8L359.6 187L353.3 182.4L350 180.1L348.3 178L347.6 173.3L350.6 169.9L354.7 170.2L355.8 170.5L359.9 173.7L368.8 180.6L380.4 189.1L382.1 190.5L382.8 190.1L382.9 189.7L382.1 188.5L375.8 177.1L369.1 165.4L366.1 160.6L365.3 157.8C365 156.5 364.8 155.6 364.8 154.3L368.3 149.6L370.2 149L374.9 149.6L376.8 151.3L379.7 157.9L384.4 168.3L391.6 182.4L393.7 186.7L394.9 190.5L395.3 191.7H396V191L396.6 183.1L397.7 173.3L398.8 160.7L399.2 157.2L400.9 152.9L404.4 150.6L407.2 151.9L409.4 155.1L409.1 157.2L407.8 165.8L405.2 179.4L403.5 188.5H404.4L405.6 187.3L410.2 181.2L417.9 171.6L421.3 167.7L425.3 163.5L427.8 161.5H432.6L436.1 166.8L434.6 172.2L429.6 178.5L425.5 183.8L419.6 191.8L415.9 198.1L416.3 198.6L417.2 198.6L430.5 195.7L437.7 194.4L446.2 192.9L450.1 194.7L450.5 196.6L449 200.3L439.8 202.6L429.1 204.8L413 208.6L412.9 208.7L413.1 209L420.3 209.7L423.4 209.8H430.9L445 210.9L448.7 213.3L450.9 216.3L450.5 218.6L444.9 221.5L437.2 219.7L419.4 215.4L413.3 213.9H412.4V214.4L417.5 219.4L426.9 227.8L438.6 238.7L439.2 241.4L437.7 243.5L436.1 243.3L425.8 235.5L421.8 232.1L412.9 224.5H412.3V225.3L414.3 228.3L425.3 244.7L425.8 249.8L425 251.4L422.2 252.4L419.1 251.9L412.6 242.8L406 232.7L400.7 223.6L400.1 224L396.9 257.9L395.4 259.6L392 260.9L389.2 258.8L387.7 255.3L389.2 248.4L391 239.4L392.5 232.3L393.8 223.4L394.6 220.5L394.5 220.3L393.9 220.4L387.2 229.5L377 243.3L369 251.9L367.1 252.7L363.7 250.9L364 247.8L365.9 245.1L377 230.9L383.8 222.1L388.1 217.1L388 216.3L387.8 216.3L358.2 235.6L353 236.3L350.7 234.1L351 230.7L352.1 229.5L361 223.4Z" fill="#D97757"/></g></g><text fill="#D97757" font-family="Noto Serif TC" font-size="34" font-weight="900"><tspan x="211" y="355.2">Claude 不幫你破解加密</tspan></text></g>
+<g class="it"><g class="ic"><rect x="680" y="150" width="130" height="130" rx="31.2" fill="#D97757"/><g clip-path="url(#clip1_21_2)"><path d="M721.7 227.6L736.8 219.1L737 218.4L736.8 218H736L733.5 217.8L724.9 217.6L717.4 217.3L710.2 216.9L708.4 216.5L706.7 214.3L706.8 213.1L708.4 212.1L710.6 212.3L715.4 212.6L722.7 213.1L727.9 213.5L735.8 214.3H737L737.2 213.8L736.8 213.5L736.4 213.1L728.9 208L720.7 202.7L716.5 199.6L714.2 198L713 196.5L712.5 193.3L714.6 191L717.4 191.2L718.1 191.4L721 193.6L727.1 198.3L735 204.1L736.2 205.1L736.6 204.8L736.7 204.5L736.2 203.7L731.9 195.9L727.3 187.9L725.2 184.6L724.7 182.7C724.5 181.8 724.3 181.2 724.3 180.3L726.7 177.1L728 176.7L731.2 177.1L732.5 178.2L734.5 182.8L737.7 189.9L742.7 199.6L744.1 202.4L744.9 205.1L745.2 205.9H745.7V205.4L746.1 200L746.9 193.3L747.6 184.7L747.8 182.3L749 179.4L751.4 177.8L753.3 178.7L754.8 180.9L754.6 182.3L753.7 188.2L751.9 197.4L750.8 203.7H751.4L752.2 202.9L755.4 198.7L760.6 192.1L763 189.5L765.7 186.6L767.4 185.2H770.7L773.1 188.8L772.1 192.6L768.7 196.9L765.9 200.5L761.8 205.9L759.3 210.3L759.5 210.6L760.1 210.6L769.2 208.6L774.2 207.7L780 206.7L782.7 208L783 209.2L782 211.8L775.7 213.3L768.3 214.8L757.3 217.4L757.2 217.5L757.3 217.7L762.3 218.2L764.4 218.3H769.6L779.2 219L781.7 220.7L783.2 222.7L783 224.3L779.1 226.2L773.9 225L761.7 222.1L757.5 221.1H756.9V221.4L760.4 224.8L766.8 230.6L774.8 238L775.2 239.9L774.2 241.3L773.1 241.2L766.1 235.9L763.3 233.5L757.2 228.3H756.8V228.9L758.2 230.9L765.7 242.2L766.1 245.6L765.5 246.7L763.6 247.4L761.5 247.1L757 240.9L752.5 234L748.9 227.7L748.4 228L746.3 251.2L745.3 252.4L743 253.2L741 251.8L740 249.4L741 244.7L742.3 238.5L743.3 233.7L744.2 227.6L744.7 225.6L744.7 225.4L744.2 225.5L739.7 231.8L732.7 241.2L727.2 247.1L725.9 247.6L723.6 246.4L723.8 244.3L725.1 242.4L732.7 232.7L737.3 226.7L740.3 223.2L740.2 222.7L740.1 222.7L719.8 235.9L716.2 236.4L714.7 234.9L714.9 232.5L715.6 231.8L721.7 227.6Z" fill="white"/></g></g><text fill="#D97757" font-family="Noto Serif TC" font-size="27" font-weight="bold"><tspan x="604.2" y="327.1">Claude Duet 開放臺灣</tspan></text></g>
+<g class="it"><g class="ic"><rect x="976" y="191" width="98" height="98" rx="23" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><path d="M1041.1 223.8H1008.8C1003.4 223.8 998.9 228.3 998.9 233.8V247.4C998.9 252.9 1003.4 257.3 1008.8 257.3H1041.1C1046.6 257.3 1051 252.9 1051 247.4V233.8C1051 228.3 1046.6 223.8 1041.1 223.8Z" fill="#FF0033"/><path d="M1020 232.5V248.6L1033.6 240.6L1020 232.5Z" fill="white"/></g><text fill="#C9C4BC" font-family="Noto Serif TC" font-size="23" font-weight="500"><tspan x="915.3" y="332.4">YouTube 新字幕模型</tspan></text></g>
+<g class="it"><g class="ic"><rect x="1226" y="141" width="128" height="128" rx="30.2" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><path d="M1262.6 214.6C1279.7 232.9 1298.6 224.3 1319 188.8C1317.9 184.5 1315.2 183.5 1310.9 185.6C1301.2 209.2 1286.7 216.8 1267.4 208.2C1263.1 208.2 1261.5 210.3 1262.6 214.6Z" fill="#FFD43B"/><path d="M1310.9 185.6L1315.7 175.9" stroke-width="6" stroke-linecap="round" stroke="#7A5C1E"/></g><text fill="#F2F0EB" font-family="Noto Serif TC" font-size="27" font-weight="bold"><tspan x="1188.1" y="317.1">Nano Banana 3</tspan></text></g>
+<g class="it"><g class="ic"><rect x="1501" y="201" width="98" height="98" rx="23" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><path d="M1550 250L1527.4 236.9C1529.7 233 1533 229.7 1536.9 227.4C1540.9 225.1 1545.4 223.9 1550 223.9C1554.5 223.9 1559 225.1 1563 227.4C1566.9 229.7 1570.2 233 1572.5 236.9L1550 250Z" fill="#EA4335"/><path d="M1550 250L1572.5 236.9C1574.8 240.9 1576 245.4 1576 250C1576 254.5 1574.8 259 1572.5 263C1570.2 266.9 1566.9 270.2 1563 272.5C1559 274.8 1554.5 276 1550 276V250Z" fill="#FBBC04"/><path d="M1550 250V276C1545.4 276 1540.9 274.8 1536.9 272.5C1533 270.2 1529.7 266.9 1527.4 263C1525.1 259 1523.9 254.5 1523.9 250C1523.9 245.4 1525.1 240.9 1527.4 236.9L1550 250Z" fill="#34A853"/><circle cx="1550" cy="250" r="12.4" fill="white"/><circle cx="1550" cy="250" r="9.3" fill="#4285F4"/></g><text fill="#C9C4BC" font-family="Noto Serif TC" font-size="23" font-weight="500"><tspan x="1426.4" y="342.4">Chrome Gemini Skills</tspan></text></g>
+<g class="it"><g class="ic"><rect x="286" y="741" width="128" height="128" rx="30.2" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><g clip-path="url(#clip2_21_2)" fill="#D97757"><path d="M384.1 777.1H315.9V814.3H384.1V777.1Z"/><path d="M315.9 789.5H309.7V801.9H315.9V789.5Z"/><path d="M390.3 789.5H384.1V801.9H390.3V789.5Z"/><path d="M328.3 814.3H322.1V832.9H328.3V814.3Z"/><path d="M340.7 814.3H334.5V832.9H340.7V814.3Z"/><path d="M365.5 814.3H359.3V832.9H365.5V814.3Z"/><path d="M377.9 814.3H371.7V832.9H377.9V814.3Z"/><path d="M334.5 783.3H328.3V795.7H334.5V783.3Z" fill="#0D0D0D"/><path d="M371.7 783.3H365.5V795.7H371.7V783.3Z" fill="#0D0D0D"/></g></g><text fill="#D97757" font-family="Noto Serif TC" font-size="27" font-weight="bold"><tspan x="188.2" y="917.1">Claude Explore 分享作品</tspan></text></g>
+<g class="it"><g class="ic"><rect x="596" y="781" width="98" height="98" rx="23" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><path d="M645 830C635 815.1 622.6 815.1 622.6 830C622.6 844.8 635 844.8 645 830ZM645 830C654.9 844.8 667.3 844.8 667.3 830C667.3 815.1 654.9 815.1 645 830Z" stroke-width="9" stroke="#0866FF"/></g><text fill="#C9C4BC" font-family="Noto Serif TC" font-size="23" font-weight="500"><tspan x="523.2" y="922.4">Meta Muse Ember 1.1</tspan></text></g>
+<g class="it"><g class="ic"><rect x="851" y="751" width="128" height="128" rx="30.2" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><g stroke-width="5" stroke="white"><path d="M925.4 798.8C925.4 809.5 920.7 818.2 915 818.2C909.2 818.2 904.5 809.5 904.5 798.8C904.5 788.1 909.2 779.5 915 779.5C920.7 779.5 925.4 788.1 925.4 798.8Z"/><path d="M934.1 816C924.9 821.3 915.1 821.6 912.2 816.6C909.3 811.6 914.4 803.2 923.7 797.8C932.9 792.5 942.8 792.2 945.7 797.2C948.6 802.2 943.4 810.6 934.1 816Z"/><path d="M923.7 832.1C914.4 826.7 909.3 818.4 912.2 813.3C915.1 808.3 924.9 808.6 934.2 813.9C943.4 819.3 948.6 827.7 945.7 832.7C942.8 837.7 932.9 837.4 923.7 832.1Z"/><path d="M904.5 831.1C904.5 820.4 909.2 811.7 915 811.7C920.7 811.7 925.4 820.4 925.4 831.1C925.4 841.8 920.7 850.4 915 850.4C909.2 850.4 904.5 841.8 904.5 831.1Z"/><path d="M895.8 813.9C905 808.6 914.8 808.3 917.7 813.3C920.6 818.4 915.5 826.7 906.2 832.1C897 837.4 887.1 837.7 884.2 832.7C881.3 827.7 886.5 819.3 895.8 813.9Z"/><path d="M906.2 797.8C915.5 803.2 920.6 811.6 917.7 816.6C914.8 821.6 905 821.3 895.8 816C886.5 810.6 881.3 802.2 884.2 797.2C887.1 792.2 897 792.5 906.2 797.8Z"/></g></g><text fill="#F2F0EB" font-family="Noto Serif TC" font-size="27" font-weight="bold"><tspan x="774.4" y="927.1">Codex 抓到 .NET 漏洞</tspan></text></g>
+<g class="it"><g class="ic"><rect x="1156" y="791" width="98" height="98" rx="23" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><path d="M1203.7 816.4H1181.4V838.7H1203.7V816.4Z" fill="#F25022"/><path d="M1228.5 816.4H1206.2V838.7H1228.5V816.4Z" fill="#7FBA00"/><path d="M1203.7 841.2H1181.4V863.5H1203.7V841.2Z" fill="#00A4EF"/><path d="M1228.5 841.2H1206.2V863.5H1228.5V841.2Z" fill="#FFB900"/></g><text fill="#C9C4BC" font-family="Noto Serif TC" font-size="23" font-weight="500"><tspan x="1094.1" y="932.4">微軟呼籲 AI 安全立法</tspan></text></g>
+<g class="it"><g class="ic"><rect x="1461" y="691" width="188" height="188" rx="44.6" fill="#1A1A1A" stroke-width="2" stroke="#3A3733"/><path d="M1555 730.8C1555 761.4 1578.5 785 1609.1 785C1578.5 785 1555 808.5 1555 839.1C1555 808.5 1531.4 785 1500.8 785C1531.4 785 1555 761.4 1555 730.8Z" fill="url(#paint0_linear_21_2)"/></g><text fill="#F2F0EB" font-family="Noto Serif TC" font-size="34" font-weight="900"><tspan x="1384.3" y="935.2">Gemini 代理全球開放</tspan></text></g>
+</g><defs><linearGradient id="paint0_linear_21_2" x1="1500.8" y1="730.8" x2="1609.1" y2="839.1" gradientUnits="userSpaceOnUse"><stop stop-color="#4285F4"/><stop offset="0.6" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient><clipPath id="clip0_21_2"><rect width="117.8" height="117.8" fill="white" transform="translate(336.1 146.1)"/></clipPath><clipPath id="clip1_21_2"><rect width="80.6" height="80.6" fill="white" transform="translate(704.7 174.7)"/></clipPath><clipPath id="clip2_21_2"><rect width="80.6" height="55.8" fill="white" transform="translate(309.7 777.1)"/></clipPath></defs></svg></section>
+<section class="slide" id="s3" aria-label="第 3 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#F5F4F0"/><text fill="#5E5A54" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">01 THE EVENT</tspan></text><text fill="#5E5A54" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">03 / 12</tspan></text><g class="a" style="--d:.1s"><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="180" y="219.1">「用哪個 AI」變成使用者</tspan></text><text fill="#C0532D" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="912.2" y="219.1">能力指標</tspan></text></g>
+<g class="a" style="--d:.5s"><rect x="55.5" y="275.5" width="812" height="609" rx="23.5" fill="white"/><rect x="55.5" y="275.5" width="812" height="609" rx="23.5" stroke="#E3E0DA"/><circle cx="118" cy="334" r="26" fill="#D8D4CC"/><text fill="black" font-family="Inter" font-size="24" font-weight="600"><tspan x="158" y="342.7">aldrich0119</tspan></text><text fill="#5E5A54" font-family="Inter" font-size="22"><tspan x="307" y="342">11/26/26</tspan></text><text fill="#0D0D0D" font-family="Noto Sans TC" font-size="21"><tspan x="92" y="402.4">要如何在大學期間</tspan><tspan x="92" y="434.4">快速判斷同學的認知水平</tspan><tspan x="92" y="466.4">直接問他平常用什麼 AI 工具就好</tspan><tspan x="92" y="530.4">如果他說的是 Codex、Claude code、Grok</tspan><tspan x="92" y="562.4">相信我 分組一定要跟他 all pass 跟喝水一樣</tspan><tspan x="92" y="626.4">如果他用的是 Gemini、ChatGPT、NotebookLM</tspan><tspan x="92" y="658.4">那你可能還要斟酌一下</tspan><tspan x="92" y="722.4">但如果他說最常用的是 Meta AI 的話 那恭喜你</tspan><tspan x="92" y="754.4">第一節課請直接坐到他旁邊</tspan><tspan x="92" y="786.4">你會找到大學生涯乃至未來幾年寶藏級別的貴人</tspan></text><g stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#4A4A4A"><path d="M105 834.7C105 834.7 96.8 829.7 96.8 823.5C96.8 822.6 97.1 821.6 97.7 820.9C98.2 820.1 99 819.5 99.9 819.2C100.8 818.9 101.7 818.9 102.7 819.1C103.6 819.4 104.4 819.9 105 820.7C105.5 819.9 106.3 819.4 107.2 819.1C108.2 818.9 109.1 818.9 110 819.2C110.9 819.5 111.7 820.1 112.2 820.9C112.8 821.6 113.1 822.6 113.1 823.5C113.1 829.7 105 834.7 105 834.7Z"/><path d="M225.2 824.9C225.2 826.5 224.7 828.1 223.9 829.5C223.1 830.8 222 832 220.6 832.8C219.2 833.6 217.7 834 216.1 834.1C214.5 834.1 212.9 833.7 211.5 832.9L206.7 834.7L208.5 830.1C207.6 828.9 207.1 827.6 206.8 826.1C206.6 824.7 206.8 823.2 207.2 821.8C207.7 820.4 208.5 819.2 209.5 818.2C210.5 817.1 211.8 816.4 213.2 815.9C214.6 815.5 216.1 815.4 217.5 815.7C219 815.9 220.3 816.5 221.5 817.4C222.6 818.2 223.6 819.4 224.2 820.7C224.9 822 225.2 823.5 225.2 824.9Z"/><path d="M310.5 821.7H322.9M322.9 824.9V821.7L319.7 818.4M323.5 829.2H311M311 826V829.2L314.2 832.5"/><path d="M428.7 816.2L417.3 827.1M417.3 827.1L409.7 822.7L428.7 816.2L421.7 834.7L417.3 827.1Z"/></g><g fill="#4A4A4A" font-family="Inter" font-size="22"><text><tspan x="126" y="833.5">6.9K</tspan></text><text><tspan x="237" y="833.5">187</tspan></text><text><tspan x="338" y="833.5">185</tspan></text><text><tspan x="440" y="833.5">1.3L</tspan></text></g></g>
+<g class="a" style="--d:1.1s"><rect x="966.5" y="275.5" width="898" height="609" rx="23.5" fill="white"/><rect x="966.5" y="275.5" width="898" height="609" rx="23.5" stroke="#E3E0DA"/><circle cx="1029" cy="334" r="26" fill="#D8D4CC"/><text fill="black" font-family="Inter" font-size="24" font-weight="600"><tspan x="1069" y="342.7">9101.suryhphez</tspan></text><text fill="#5E5A54" font-family="Inter" font-size="22"><tspan x="1268" y="342">11/22/26</tspan></text><text fill="#0D0D0D" font-family="Noto Sans TC" font-size="21"><tspan x="1003" y="402.4">Gemini 使用者：我問一下 AI</tspan><tspan x="1003" y="434.4">GPT 使用者：我問一下 AI</tspan><tspan x="1003" y="466.4">Claude 使用者：我問一下 Claude</tspan><tspan x="1003" y="530.4">Claude 使用者一定會讓你知道他用 Claude</tspan></text><g stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#4A4A4A"><path d="M1016 578.7C1016 578.7 1007.8 573.7 1007.8 567.5C1007.8 566.6 1008.1 565.6 1008.7 564.9C1009.2 564.1 1010 563.5 1010.9 563.2C1011.8 562.9 1012.8 562.9 1013.7 563.1C1014.6 563.4 1015.4 563.9 1016 564.7C1016.5 563.9 1017.3 563.4 1018.3 563.1C1019.2 562.9 1020.1 562.9 1021 563.2C1021.9 563.5 1022.7 564.1 1023.2 564.9C1023.8 565.6 1024.1 566.6 1024.1 567.5C1024.1 573.7 1016 578.7 1016 578.7Z"/><path d="M1136.2 568.9C1136.2 570.5 1135.7 572.1 1134.9 573.5C1134.1 574.8 1133 576 1131.6 576.8C1130.2 577.6 1128.7 578 1127.1 578.1C1125.5 578.1 1123.9 577.7 1122.5 576.9L1117.7 578.7L1119.5 574.1C1118.6 572.9 1118.1 571.6 1117.9 570.1C1117.6 568.7 1117.8 567.2 1118.2 565.8C1118.7 564.4 1119.5 563.2 1120.5 562.2C1121.6 561.1 1122.8 560.4 1124.2 559.9C1125.6 559.5 1127.1 559.4 1128.5 559.7C1130 559.9 1131.3 560.5 1132.5 561.4C1133.7 562.2 1134.6 563.4 1135.2 564.7C1135.9 566 1136.2 567.5 1136.2 568.9Z"/><path d="M1212.5 565.7H1224.9M1224.9 568.9V565.7L1221.7 562.4M1225.5 573.2H1213M1213 570V573.2L1216.2 576.5"/><path d="M1318.7 560.2L1307.3 571.1M1307.3 571.1L1299.7 566.7L1318.7 560.2L1311.7 578.7L1307.3 571.1Z"/></g><g fill="#4A4A4A" font-family="Inter" font-size="22"><text><tspan x="1037" y="577.5">3.8K</tspan></text><text><tspan x="1148" y="577.5">92</tspan></text><text><tspan x="1240" y="577.5">72</tspan></text><text><tspan x="1330" y="577.5">337</tspan></text></g>
+<rect x="1003" y="611" width="3" height="203" fill="#E3E0DA"/><circle cx="1046" cy="629" r="18" fill="#D8D4CC"/><text fill="black" font-family="Inter" font-size="24" font-weight="600"><tspan x="1078" y="637.7">murphy1995721</tspan></text><text fill="#5E5A54" font-family="Inter" font-size="22"><tspan x="1280" y="637">11/22/26</tspan></text><text fill="#0D0D0D" font-family="Noto Sans TC" font-size="20"><tspan x="1028" y="680">真正的 claude 使用者：</tspan><tspan x="1028" y="710">- 我讓 opus 評估一下</tspan><tspan x="1028" y="740">- 我問一下 sonnet</tspan><tspan x="1028" y="770">- haiku 你幫我把這份文件整理下</tspan></text><g stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#4A4A4A"><path d="M1041 809.7C1041 809.7 1032.8 804.7 1032.8 798.5C1032.8 797.6 1033.1 796.6 1033.7 795.9C1034.2 795.1 1035 794.5 1035.9 794.2C1036.8 793.9 1037.8 793.9 1038.7 794.1C1039.6 794.4 1040.4 794.9 1041 795.7C1041.5 794.9 1042.3 794.4 1043.3 794.1C1044.2 793.9 1045.1 793.9 1046 794.2C1046.9 794.5 1047.7 795.1 1048.2 795.9C1048.8 796.6 1049.1 797.6 1049.1 798.5C1049.1 804.7 1041 809.7 1041 809.7Z"/><path d="M1149.2 799.9C1149.2 801.5 1148.7 803.1 1147.9 804.5C1147.1 805.8 1146 807 1144.6 807.8C1143.2 808.6 1141.7 809 1140.1 809.1C1138.5 809.1 1136.9 808.7 1135.5 807.9L1130.7 809.7L1132.5 805.1C1131.6 803.9 1131.1 802.6 1130.9 801.1C1130.6 799.7 1130.8 798.2 1131.2 796.8C1131.7 795.4 1132.5 794.2 1133.5 793.2C1134.6 792.1 1135.8 791.4 1137.2 790.9C1138.6 790.5 1140.1 790.4 1141.5 790.7C1143 790.9 1144.3 791.5 1145.5 792.4C1146.7 793.2 1147.6 794.4 1148.2 795.7C1148.9 797 1149.2 798.5 1149.2 799.9Z"/><path d="M1212.5 796.7H1224.9M1224.9 799.9V796.7L1221.7 793.4M1225.5 804.2H1213M1213 801V804.2L1216.2 807.5"/><path d="M1284.7 791.2L1273.3 802.1M1273.3 802.1L1265.7 797.7L1284.7 791.2L1277.7 809.7L1273.3 802.1Z"/></g><g fill="#4A4A4A" font-family="Inter" font-size="22"><text><tspan x="1062" y="808.5">118</tspan></text><text><tspan x="1161" y="808.5">3</tspan></text><text><tspan x="1296" y="808.5">2</tspan></text></g>
+<rect x="1427.5" y="611" width="3" height="203" fill="#E3E0DA"/><circle cx="1470.5" cy="629" r="18" fill="#D8D4CC"/><text fill="black" font-family="Inter" font-size="24" font-weight="600"><tspan x="1502.5" y="637.7">gn612732</tspan></text><text fill="#5E5A54" font-family="Inter" font-size="22"><tspan x="1632.5" y="637">11/22/26</tspan></text><text fill="#0D0D0D" font-family="Noto Sans TC" font-size="20"><tspan x="1452.5" y="680">警察在犯罪現場採證，依據地上的腳印研</tspan><tspan x="1452.5" y="710">判犯人身高約178，旁邊的大垃圾桶突然傳</tspan><tspan x="1452.5" y="740">來聲音：</tspan><tspan x="1452.5" y="770">「180，平常用claude ultra。」</tspan></text><g stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#4A4A4A"><path d="M1465.5 809.7C1465.5 809.7 1457.3 804.7 1457.3 798.5C1457.3 797.6 1457.6 796.6 1458.2 795.9C1458.7 795.1 1459.5 794.5 1460.4 794.2C1461.3 793.9 1462.3 793.9 1463.2 794.1C1464.1 794.4 1464.9 794.9 1465.5 795.7C1466 794.9 1466.8 794.4 1467.8 794.1C1468.7 793.9 1469.6 793.9 1470.5 794.2C1471.4 794.5 1472.2 795.1 1472.7 795.9C1473.3 796.6 1473.6 797.6 1473.6 798.5C1473.6 804.7 1465.5 809.7 1465.5 809.7Z"/><path d="M1573.7 799.9C1573.7 801.5 1573.2 803.1 1572.4 804.5C1571.6 805.8 1570.5 807 1569.1 807.8C1567.7 808.6 1566.2 809 1564.6 809.1C1563 809.1 1561.4 808.7 1560 807.9L1555.2 809.7L1557 805.1C1556.1 803.9 1555.6 802.6 1555.4 801.1C1555.1 799.7 1555.3 798.2 1555.7 796.8C1556.2 795.4 1557 794.2 1558 793.2C1559.1 792.1 1560.3 791.4 1561.7 790.9C1563.1 790.5 1564.6 790.4 1566 790.7C1567.5 790.9 1568.8 791.5 1570 792.4C1571.2 793.2 1572.1 794.4 1572.7 795.7C1573.4 797 1573.7 798.5 1573.7 799.9Z"/><path d="M1637 796.7H1649.4M1649.4 799.9V796.7L1646.2 793.4M1650 804.2H1637.5M1637.5 801V804.2L1640.7 807.5"/><path d="M1709.2 791.2L1697.8 802.1M1697.8 802.1L1690.2 797.7L1709.2 791.2L1702.2 809.7L1697.8 802.1Z"/></g><g fill="#4A4A4A" font-family="Inter" font-size="22"><text><tspan x="1486.5" y="808.5">118</tspan></text><text><tspan x="1585.5" y="808.5">3</tspan></text><text><tspan x="1720.5" y="808.5">2</tspan></text></g></g></g></svg></section>
+<section class="slide" id="s4" aria-label="第 4 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#0D0D0D"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">02 THE LADDER</tspan></text><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">04 / 12</tspan></text><text class="a" style="--d:.1s" fill="white" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="180" y="219.1">品牌階梯的形成</tspan></text>
+<g class="a" style="--d:.4s"><g opacity="0.9"><rect x="180.5" y="280.5" width="559" height="433" rx="23.5" fill="#3A3733"/><rect x="180.5" y="280.5" width="559" height="433" rx="23.5" fill="#0D0D0D" fill-opacity="0.3"/><rect x="180.5" y="280.5" width="559" height="433" rx="23.5" stroke="#2E2E2E"/><g clip-path="url(#clip0_6_81)"><circle cx="243" cy="339" r="26" fill="#3A3733"/><text fill="white" font-family="Inter" font-size="24" font-weight="600"><tspan x="281" y="347.7">metaissh1t</tspan></text><text fill="white" font-family="Inter" font-size="22" font-weight="600"><tspan x="419" y="347">› AI</tspan></text><text fill="#BDB7AD" font-family="Inter" font-size="22"><tspan x="467" y="347">11/19/26</tspan></text></g><text fill="white" font-family="Noto Sans TC" font-size="24"><tspan x="217" y="411.1">今天 claude 突然有點笨</tspan><tspan x="217" y="485.1">忍不住對他使用 AI 界的最高羞辱</tspan></text><rect x="217" y="512" width="486" height="86" rx="18" fill="#F2F2F2"/><text fill="#555555" font-family="Noto Sans TC" font-size="28"><tspan x="241" y="566.2">你不要胡亂推理，搞得自己像GPT</tspan></text><g stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#BDBDBD"><path d="M230 638.7C230 638.7 221.8 633.7 221.8 627.5C221.8 626.6 222.1 625.6 222.7 624.9C223.2 624.1 224 623.5 224.9 623.2C225.8 622.9 226.7 622.9 227.7 623.1C228.6 623.4 229.4 623.9 230 624.7C230.5 623.9 231.3 623.4 232.2 623.1C233.2 622.9 234.1 622.9 235 623.2C235.9 623.5 236.7 624.1 237.2 624.9C237.8 625.6 238.1 626.6 238.1 627.5C238.1 633.7 230 638.7 230 638.7Z"/><path d="M350.2 628.9C350.2 630.5 349.7 632.1 348.9 633.5C348.1 634.8 347 636 345.6 636.8C344.2 637.6 342.7 638 341.1 638.1C339.5 638.1 337.9 637.7 336.5 636.9L331.7 638.7L333.5 634.1C332.6 632.9 332.1 631.6 331.8 630.1C331.6 628.7 331.8 627.2 332.2 625.8C332.7 624.4 333.5 623.2 334.5 622.2C335.5 621.1 336.8 620.4 338.2 619.9C339.6 619.5 341.1 619.4 342.5 619.7C344 619.9 345.3 620.5 346.5 621.4C347.6 622.2 348.6 623.4 349.2 624.7C349.9 626 350.2 627.5 350.2 628.9Z"/><path d="M437.5 625.7H449.9M449.9 628.9V625.7L446.7 622.4M450.5 633.2H438M438 630V633.2L441.2 636.5"/><path d="M545.7 620.2L534.3 631.1M534.3 631.1L526.7 626.7L545.7 620.2L538.7 638.7L534.3 631.1Z"/></g><g fill="#BDBDBD" font-family="Inter" font-size="22"><text><tspan x="251" y="637.5">6.2K</tspan></text><text><tspan x="362" y="637.5">133</tspan></text><text><tspan x="465" y="637.5">46</tspan></text><text><tspan x="557" y="637.5">202</tspan></text></g><text fill="#BDB7AD" font-family="Inter" font-size="20"><tspan x="217" y="680.2">200K views</tspan></text></g></g>
+<path class="draw" d="M897 460H1087V550H1267V640H1447V710H1777" stroke-width="6" stroke="#6E685F"/>
+<text class="a" style="--d:3.4s" fill="#D97757" font-family="Fraunces" font-size="84" font-weight="bold"><tspan x="897" y="430.3">Claude</tspan></text><text class="a" style="--d:2.4s" fill="white" font-family="Fraunces" font-size="56"><tspan x="1117" y="530.7">GPT</tspan></text><text class="a" style="--d:1.4s" fill="white" font-family="Fraunces" font-size="56"><tspan x="1297" y="620.7">Gemini</tspan></text><text class="a" style="--d:.4s" fill="#BDB7AD" font-family="Noto Serif TC" font-size="30"><tspan x="1477" y="688.4">Copilot・Siri・豆包</tspan></text>
+<g class="a" style="--d:4.2s"><rect x="180" y="812" width="3" height="110" fill="#D97757"/><text fill="white" font-family="Inter" font-size="19" font-weight="600"><tspan x="198" y="830.4">作者置頂</tspan></text><path d="M293 829.3C293 829.3 287.3 825.9 287.3 821.6C287.3 820.9 287.5 820.3 287.9 819.8C288.3 819.2 288.8 818.8 289.4 818.6C290.1 818.4 290.7 818.4 291.4 818.6C292 818.8 292.5 819.1 293 819.7C293.4 819.1 293.9 818.8 294.5 818.6C295.2 818.4 295.8 818.4 296.5 818.6C297.1 818.8 297.6 819.2 298 819.8C298.4 820.3 298.6 820.9 298.6 821.6C298.6 825.9 293 829.3 293 829.3Z" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="#9C978F"/><text fill="#BDB7AD" font-family="Inter" font-size="19"><tspan x="308" y="830.4">594</tspan></text><text fill="#E8E4DD" font-family="Noto Sans TC" font-size="26"><tspan x="198" y="870.4">看來 gemini 才是大家心中的冠軍</tspan></text></g>
+<g class="a" style="--d:4.5s"><rect x="630" y="812" width="3" height="110" fill="#D97757"/><text fill="white" font-family="Inter" font-size="19" font-weight="600"><tspan x="648" y="830.4">mic•••••</tspan></text><path d="M747 829.3C747 829.3 741.3 825.9 741.3 821.6C741.3 820.9 741.5 820.3 741.9 819.8C742.3 819.2 742.8 818.8 743.4 818.6C744.1 818.4 744.7 818.4 745.4 818.6C746 818.8 746.5 819.1 747 819.7C747.4 819.1 747.9 818.8 748.5 818.6C749.2 818.4 749.8 818.4 750.5 818.6C751.1 818.8 751.6 819.2 752 819.8C752.4 820.3 752.6 820.9 752.6 821.6C752.6 825.9 747 829.3 747 829.3Z" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="#9C978F"/><text fill="#BDB7AD" font-family="Inter" font-size="19"><tspan x="762" y="830.4">161</tspan></text><text fill="#E8E4DD" font-family="Noto Sans TC" font-size="26"><tspan x="648" y="870.4">你今天很 Gemini 才是真正的精神攻擊，</tspan><tspan x="648" y="906.4">還好沒直接喊他 Siri</tspan></text></g></g><defs><clipPath id="clip0_6_81"><rect width="338" height="52" fill="white" transform="translate(217 313)"/></clipPath></defs></svg></section>
+<section class="slide" id="s5" aria-label="第 5 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#0D0D0D"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">03 ME AS AUDIENCE</tspan></text><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">05 / 12</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="180" y="219.1">我轉換工具的例子...</tspan></text>
+<g id="runner"><g class="hop"><g fill="#D97757"><path d="M276 419H177V473H276V419Z"/><path d="M177 437H168V455H177V437Z"/><path d="M285 437H276V455H285V437Z"/><path class="lg l1" d="M195 473H186V500H195V473Z"/><path class="lg l2" d="M213 473H204V500H213V473Z"/><path class="lg l1" d="M249 473H240V500H249V473Z"/><path class="lg l2" d="M267 473H258V500H267V473Z"/></g><g fill="#0D0D0D"><path d="M204 428H195V446H204V428Z"/><path d="M258 428H249V446H258V428Z"/></g></g></g>
+<g><rect x="180" y="500" width="460" height="3" fill="#3A3733"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="2px"><tspan x="183" y="552.5">01 </tspan></text><text fill="#BDB7AD" font-family="Noto Sans TC" font-size="22" letter-spacing="2px"><tspan x="230.2" y="552.5">接觸</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="180" y="615.8">看到使用者分享</tspan></text><text fill="#BDB7AD" font-family="Noto Sans TC" font-size="27"><tspan x="180" y="680.3">社群上有使用者分享 skills、agents 與 </tspan><tspan x="180" y="725.3">Cowork 的用法</tspan></text></g>
+<g class="st2"><path d="M657 602H721M709 592L722 602L709 612" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#D97757"/><rect x="740" y="500" width="460" height="3" fill="#3A3733"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="2px"><tspan x="740" y="552.5">02 評估</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="740" y="615.8">符合個人需求</tspan></text><text fill="#BDB7AD" font-family="Noto Sans TC" font-size="27"><tspan x="738" y="681.3">Cowork 不用寫程式（2026 上線）</tspan><tspan x="738" y="726.3">OpenAI 同類產品晚了半年</tspan></text></g>
+<g class="st3"><path d="M1217 602H1281M1269 592L1282 602L1269 612" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#D97757"/><rect x="1300" y="500" width="460" height="3" fill="#D97757"/><text fill="#D97757" font-family="Silkscreen" font-size="22" letter-spacing="2px"><tspan x="1300" y="552.5">03 採用</tspan></text><text fill="#D97757" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="1300" y="615.8">從 Gemini 換到 Claude</tspan></text><text fill="#BDB7AD" font-family="Noto Sans TC" font-size="27"><tspan x="1296" y="681.3">使用者選擇信任來自真的用過、</tspan><tspan x="1296" y="726.3">做出成果的人</tspan></text></g></g></svg></section>
+<section class="slide" id="s6" aria-label="第 6 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#0D0D0D"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">04 THE BRAND</tspan></text><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">06 / 12</tspan></text><g><text fill="white" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="180" y="219.1">模型最強不就好了嗎？為什麼 AI 工具還要</tspan><tspan x="1504" y="219.1">？</tspan></text><text fill="#D97757" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="1376" y="219.1">宣傳</tspan></text></g>
+<g class="a" style="--d:.3s"><circle cx="200" cy="290" r="20" fill="#F5F4F0"/><path d="M238 290H562M550 280L563 290L550 300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6E6A63"/><text fill="white" font-family="Noto Serif TC" font-size="48" font-weight="bold"><tspan x="180" y="400.2">2025.09</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="30" font-weight="bold"><tspan x="180" y="454.4">首支品牌廣告</tspan></text><g class="ph" clip-path="url(#r1)"><image href="assets/keep-thinking.jpg" x="180" y="460" width="360" height="190" preserveAspectRatio="xMidYMid slice"/></g><text fill="#BDB7AD" font-family="Noto Sans TC" font-size="22" font-weight="500"><tspan x="180" y="690.8">「Keep thinking」</tspan></text></g>
+<g class="a" style="--d:.7s"><circle cx="600" cy="290" r="20" fill="#F5F4F0"/><path d="M638 290H962M950 280L963 290L950 300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6E6A63"/><text fill="white" font-family="Noto Serif TC" font-size="48" font-weight="bold"><tspan x="580" y="400.2">2026.01</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="30" font-weight="bold"><tspan x="580" y="454.4">Cowork 上線</tspan></text><g class="ph" clip-path="url(#r2)"><image href="assets/cowork.jpg" x="580" y="460" width="360" height="190" preserveAspectRatio="xMidYMid slice"/></g></g>
+<g class="a" style="--d:1.1s"><circle cx="1000" cy="290" r="20" fill="#F5F4F0"/><path d="M1038 290H1362M1350 280L1363 290L1350 300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6E6A63"/><text fill="white" font-family="Noto Serif TC" font-size="48" font-weight="bold"><tspan x="980" y="400.2">2026.02</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="30" font-weight="bold"><tspan x="980" y="454.4">超級盃廣告</tspan></text><g class="ph" clip-path="url(#r3)"><image href="assets/superbowl.jpg" x="980" y="460" width="360" height="190" preserveAspectRatio="xMidYMid slice"/></g></g>
+<g class="a" style="--d:1.5s"><circle cx="1400" cy="290" r="20" fill="#D97757"/><text fill="#D97757" font-family="Noto Serif TC" font-size="48" font-weight="900"><tspan x="1380" y="400.2">台北</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="30" font-weight="bold"><tspan x="1380" y="454.4">社群工作坊</tspan></text><g class="ph" clip-path="url(#r4)"><image href="assets/meetup-taipei.jpg" x="1380" y="460" width="172" height="190" preserveAspectRatio="xMidYMid slice"/></g><g class="ph" clip-path="url(#r5)"><image href="assets/luma-0314.jpg" x="1568" y="460" width="172" height="190" preserveAspectRatio="xMidYMid slice"/></g><text fill="#D97757" font-family="Noto Sans TC" font-size="20" font-weight="bold"><tspan x="1568" y="688.5">Luma</tspan></text><text fill="#D97757" font-family="Noto Sans TC" font-size="20" font-weight="bold"><tspan x="1380" y="688.5">Meetup Taipei</tspan></text><text fill="#BDB7AD" font-family="Noto Sans TC" font-size="17" font-weight="500"><tspan x="1380" y="714.8">2025.12.30</tspan><tspan x="1380" y="738.8">Anthropic 贊助</tspan><tspan x="1380" y="762.8">報名爆滿，換到 200+ </tspan><tspan x="1380" y="786.8">人場地</tspan></text><text fill="#BDB7AD" font-family="Noto Sans TC" font-size="17" font-weight="500"><tspan x="1568" y="714.8">2026.03.14</tspan><tspan x="1568" y="738.8">Claude Code for </tspan><tspan x="1568" y="762.8">Everyone</tspan><tspan x="1568" y="786.8">3 個場地分流</tspan></text></g>
+<g class="a" style="--d:2.1s"><rect x="180" y="810" width="1150" height="2" fill="#6E6A63"/><rect x="180" y="798" width="2" height="14" fill="#6E6A63"/><rect x="1328" y="798" width="2" height="14" fill="#6E6A63"/><text fill="#F5F4F0" font-family="Noto Serif TC" font-size="48" font-weight="bold"><tspan x="180" y="887.2">美國：廣告+媒體宣傳</tspan></text></g>
+<g class="a" style="--d:2.6s"><rect x="1380" y="810" width="360" height="2" fill="#D97757"/><rect x="1380" y="798" width="2" height="14" fill="#D97757"/><rect x="1738" y="798" width="2" height="14" fill="#D97757"/><text fill="#D97757" font-family="Noto Serif TC" font-size="48" font-weight="bold"><tspan x="1380" y="887.2">台灣：產品＋社群</tspan></text></g></g><defs><clipPath id="r1"><rect x="180" y="460" width="360" height="190" rx="12"/></clipPath><clipPath id="r2"><rect x="580" y="460" width="360" height="190" rx="12"/></clipPath><clipPath id="r3"><rect x="980" y="460" width="360" height="190" rx="12"/></clipPath><clipPath id="r4"><rect x="1380" y="460" width="172" height="190" rx="12"/></clipPath><clipPath id="r5"><rect x="1568" y="460" width="172" height="190" rx="12"/></clipPath></defs></svg></section>
+<section class="slide" id="s7" aria-label="第 7 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#F5F4F0"/><text fill="#5E5A54" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="103.1">05 SMCR + E</tspan></text><text fill="#5E5A54" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">07 / 12</tspan></text>
+<g class="a" style="--d:.2s"><text fill="#0D0D0D" font-family="Fraunces" font-size="96" font-weight="bold"><tspan x="180" y="366.7">S</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="36" font-weight="bold"><tspan x="180" y="433.5">Anthropic</tspan></text><text fill="#5E5A54" font-family="Noto Sans TC" font-size="24"><tspan x="180" y="558.4">品牌廣告、產品、</tspan><tspan x="180" y="596.4">校園與社群計畫</tspan></text></g>
+<g class="a" style="--d:.6s"><path d="M445.2 335H477.4M469.7 328.5L478 335L469.7 341.4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#8A857E"/><text fill="#0D0D0D" font-family="Fraunces" font-size="96" font-weight="bold"><tspan x="510" y="366.7">M</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="36" font-weight="bold"><tspan x="510" y="433.5">Claude </tspan><tspan x="510" y="483.5">能把事做好</tspan></text><text fill="#5E5A54" font-family="Noto Sans TC" font-size="24"><tspan x="510" y="558.4">官方強調的是</tspan><tspan x="510" y="596.4">工作與寫程式能力</tspan></text></g>
+<g class="a" style="--d:1s"><path d="M746.2 335H778.4M770.7 328.5L779 335L770.7 341.4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#C0532D"/><rect x="806" y="254" width="306" height="398" rx="23" fill="white" stroke-width="2" stroke="#C0532D"/><text fill="#C0532D" font-family="Fraunces" font-size="96" font-weight="bold"><tspan x="840" y="366.7">C</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="36" font-weight="bold"><tspan x="822" y="438.5">使用者社群貼文</tspan></text><text fill="#5E5A54" font-family="Noto Sans TC" font-size="24"><tspan x="824" y="554.4">講師、學生轉述</tspan><tspan x="824" y="592.4">貼文 A 私下分享 922 次</tspan></text></g>
+<g class="a" style="--d:1.4s"><path d="M1147.2 335H1179.4M1171.7 328.5L1180 335L1171.7 341.4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#8A857E"/><text fill="#0D0D0D" font-family="Fraunces" font-size="96" font-weight="bold"><tspan x="1204" y="366.7">R</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="36" font-weight="bold"><tspan x="1204" y="433.5">大學生</tspan></text><text fill="#5E5A54" font-family="Noto Sans TC" font-size="24"><tspan x="1204" y="558.4">情境是「分組」</tspan><tspan x="1204" y="596.4">回覆者多為學生</tspan></text></g>
+<g class="a" style="--d:1.8s"><path d="M1404.2 335H1436.4M1428.7 328.5L1437 335L1428.7 341.4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#C0532D"/><rect x="1481" y="254" width="268" height="398" rx="23" fill="white" stroke-width="2" stroke="#C0532D"/><text fill="#C0532D" font-family="Fraunces" font-size="96" font-weight="bold"><tspan x="1500" y="366.7">E</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="36" font-weight="bold"><tspan x="1500" y="433.5">能力標籤</tspan></text><text fill="#5E5A54" font-family="Noto Sans TC" font-size="24"><tspan x="1500" y="558.4">用什麼 AI 被拿來</tspan><tspan x="1500" y="596.4">判斷「認知水平」</tspan></text></g>
+<g class="a" style="--d:2.5s"><rect x="180" y="763" width="6" height="96" fill="#C0532D"/><text fill="#5E5A54" font-family="Noto Serif TC" font-size="30" font-weight="bold"><tspan x="220" y="797.4">官方說</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="48" font-weight="bold"><tspan x="200" y="867.2">「Claude 適合寫程式」</tspan></text></g>
+<g class="a" style="--d:3s"><path d="M788.6 835H1054.6M1032.4 825L1056.4 835L1032.4 845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#C0532D"/><text fill="#C0532D" font-family="Noto Serif TC" font-size="30" font-weight="bold"><tspan x="843" y="809.4">使用者轉述</tspan></text></g>
+<g class="a" style="--d:3.5s"><text fill="#5E5A54" font-family="Noto Serif TC" font-size="30" font-weight="bold"><tspan x="1151" y="795.4">受眾聽到</tspan></text><text fill="#C0532D" font-family="Noto Serif TC" font-size="48" font-weight="bold"><tspan x="1131" y="866.2">「用 Claude 的人比較聰明」</tspan></text></g></g></svg></section>
+<section class="slide" id="s8" aria-label="第 8 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#0D0D0D"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">06 THEORY</tspan></text><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">08 / 12</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="180" y="219.1">Claude 的錨點：會寫程式的技術菁英</tspan></text>
+<g class="a" style="--d:.2s"><rect x="180" y="290" width="620" height="680" rx="28" fill="#141312"/><g clip-path="url(#clip0_6_2)"><g class="net"><path d="M666 549L631 622L579 668M631 622L555 550V523M555 523V482M555 523L490.4 569.8M555 482L608 443M555 482L484 390M608 389L511 363M457 363L362 409L297 500M362 436L431 484L490.4 569.8M490.4 569.8L528 624L551 668M490.4 569.8L475 581M297 530L370 559L416 580M431 511L444 562" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#6E6A63"/><circle cx="631" cy="622" r="4" fill="#D97757"/><circle cx="555" cy="482" r="3" fill="#6E6A63"/><circle cx="370" cy="559" r="3.5" fill="#D97757"/><circle cx="528" cy="624" r="3" fill="#6E6A63"/></g>
+<g class="tl"><path d="M376 382H348C340.8 382 335 387.8 335 395V423C335 430.1 340.8 436 348 436H376C383.1 436 389 430.1 389 423V395C389 387.8 383.1 382 376 382Z" fill="#F5F4F0"/><path d="M352 397H372C374.6 397 376 398.3 376 401V414C376 416.6 374.6 418 372 418H361L353 424V418H352C349.3 418 348 416.6 348 414V401C348 398.3 349.3 397 352 397Z" stroke-width="2.5" stroke-linejoin="round" stroke="#141312"/><path d="M355 405H369M355 411H364" stroke-width="2.5" stroke-linecap="round" stroke="#D97757"/></g>
+<g class="tl"><path d="M498 336H470C462.8 336 457 341.8 457 349V377C457 384.1 462.8 390 470 390H498C505.1 390 511 384.1 511 377V349C511 341.8 505.1 336 498 336Z" fill="#D97757"/><path d="M475 355L467 363L475 371M493 355L501 363L493 371M487 351L481 375" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#141312"/></g>
+<g class="tl"><path d="M622 389H594C586.8 389 581 394.8 581 402V430C581 437.1 586.8 443 594 443H622C629.1 443 635 437.1 635 430V402C635 394.8 629.1 389 622 389Z" fill="#F5F4F0"/><path d="M594 407L603 415L594 423M610 424H621" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#141312"/></g>
+<g class="tl"><path d="M680 495H652C644.8 495 639 500.8 639 508V536C639 543.1 644.8 549 652 549H680C687.1 549 693 543.1 693 536V508C693 500.8 687.1 495 680 495Z" fill="#F5F4F0"/><path d="M662 506H670L671 511L675 513L680 512L684 519L680 523V527L681 531L674 535L670 532H665L661 536L654 532L655 527L653 523L649 521L653 514L658 515L662 512V506Z" stroke-width="2.3" stroke-linejoin="round" stroke="#141312"/><circle cx="666" cy="522" r="6" stroke-width="2.5" stroke="#D97757"/></g>
+<g class="tl"><path d="M569 496H541C533.8 496 528 501.8 528 509V537C528 544.1 533.8 550 541 550H569C576.1 550 582 544.1 582 537V509C582 501.8 576.1 496 569 496Z" fill="#F5F4F0"/><path d="M566 515L559 508H544V538H566V515ZM559 508V515H566" stroke-width="2.3" stroke-linejoin="round" stroke="#141312"/><path d="M550 522H560M550 528H560M550 533H556" stroke-width="2" stroke-linecap="round" stroke="#6E6A63"/></g>
+<g class="tl"><path d="M311 488H283C275.8 488 270 493.8 270 501V529C270 536.1 275.8 542 283 542H311C318.1 542 324 536.1 324 529V501C324 493.8 318.1 488 311 488Z" fill="#D97757"/><path d="M300 497L284 517H295L291 533L311 510H300L305 497H300Z" fill="#141312"/></g>
+<g class="tl"><path d="M445 457H417C409.8 457 404 462.8 404 470V498C404 505.1 409.8 511 417 511H445C452.1 511 458 505.1 458 498V470C458 462.8 452.1 457 445 457Z" fill="#F5F4F0"/><path d="M431 473L419 493H443L431 473Z" stroke-width="2.2" stroke="#141312"/><circle cx="431" cy="472" r="5" fill="#D97757" stroke-width="2" stroke="#F5F4F0"/><circle cx="419" cy="494" r="5" fill="#141312" stroke-width="2" stroke="#F5F4F0"/><circle cx="443" cy="494" r="5" fill="#141312" stroke-width="2" stroke="#F5F4F0"/></g>
+<g><path d="M387 748L466 750L473 808L493 895L465 903L431 826L419 794L408 842L396 903L368 899L372 830L387 748Z" fill="#F5F4F0"/><path d="M419 794L425 768M374 888L399 892M462 891L488 884" stroke-width="2.5" stroke-linecap="round" stroke="#141312"/><path d="M367 897L396 899L397 916H349C346.3 912.6 347 909.6 351 907L367 897Z" fill="#D97757"/><path d="M465 899L491 892L504 904C511.3 906 515.6 910 517 916H467L465 899Z" fill="#D97757"/><path d="M421 616L450 615L453 649L434 666L413 643L421 616Z" fill="#F5F4F0"/><path d="M413 638C396.3 638.6 383.6 644.6 375 656L361 699L372 746L384 765C411.3 771 439.3 768.6 468 758L460 699L476 680C469.3 660 461.3 647.3 452 642L435 655L413 638Z" fill="#F5F4F0"/><path d="M418 641L434 653L449 642L454 706L429 722L418 641Z" fill="#D97757"/><path d="M410 644L401 666L418 678L410 690L428 732M455 651L464 671L454 680M385 680L379 709" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#141312"/><path d="M411 575C417 563.6 427.6 560 443 564C455 566.6 462 575 464 589L465 596L474 606C475.3 608.6 473.3 610.3 468 611H465L464 622C462 628.6 457 632 449 632L429 625L414 606L411 575Z" fill="#F5F4F0"/><path d="M415 605C407 598.3 403 590 403 580C403.6 568 409.6 560 421 556C435 550 448 552.3 460 563L464 578C453.3 580.6 443.3 578.3 434 571L427 589L421 590L415 605Z" fill="#141312" stroke-width="2" stroke-linejoin="round" stroke="#F5F4F0"/><path d="M423 595C417 590.3 413.3 590.6 412 596C411.3 602.6 414.6 607.3 422 610L423 595Z" fill="#F5F4F0"/><path d="M417 597L420 602" stroke-width="1.8" stroke-linecap="round" stroke="#6E6A63"/><path d="M453 591L460 593M455 620L462 619" stroke-width="2" stroke-linecap="round" stroke="#141312"/><circle cx="458" cy="599" r="1.7" fill="#141312"/><path d="M461 666C467.6 668.6 473 676 477 688L489 709L524 699L531 714L484 730C477.3 732 472 729.3 468 722L454 697" fill="#F5F4F0" stroke-width="2.5" stroke-linejoin="round" stroke="#141312"/><path d="M522 701L535 689C537.6 686.3 540 686.3 542 689L538 697L551 696C555 697.3 555.3 700 552 704L529 714L522 701Z" fill="#F5F4F0" stroke-width="2" stroke-linejoin="round" stroke="#141312"/><path d="M508 711L529 659C529.6 656.3 531.6 655.3 535 656L621 667C624.3 667.6 625.3 669.6 624 673L605 725L508 711Z" fill="#D97757" stroke-width="2.5" stroke-linejoin="round" stroke="#141312"/><path d="M535 663L616 673L599 717L517 706L535 663Z" fill="#141312"/><path d="M547 680L553 687L542 693M560 695L575 697" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#D97757"/><path d="M508 710L605 724L585 737L486 721L508 710Z" fill="#F5F4F0" stroke-width="2.5" stroke-linejoin="round" stroke="#141312"/><path d="M517 716L587 726" stroke-width="1.5" stroke-linecap="round" stroke="#6E6A63"/><path d="M380 680L374 711C372.6 719 376 725 384 729L434 747C439.3 749 445.3 749 452 747L494 733L490 719L442 728L400 706L402 693" fill="#F5F4F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#141312"/><path d="M488 720L499 714C501.6 712.6 504.3 713 507 715L513 722L531 725C533.6 725.6 534.6 727 534 729C532.6 731.6 528.6 733.3 522 734L506 733L493 736L488 720Z" fill="#F5F4F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141312"/><path d="M480 723L484 735" stroke-width="1.5" stroke-linecap="round" stroke="#6E6A63"/></g></g></g>
+<g class="a" style="--d:.8s"><text fill="#D97757" font-family="Cubic 11" font-size="32" letter-spacing="2px"><tspan x="911" y="333.5">01 主要客戶 → 開發者</tspan></text><text fill="white" font-family="Fraunces" font-size="44" font-style="italic"><tspan x="915" y="394.9">Primary persona</tspan></text><text fill="#BDB7AD" font-family="Fraunces" font-size="22"><tspan x="1260" y="393.4">Cooper (1999)</tspan></text><text fill="#BDB7AD" font-family="Noto Serif TC" font-size="24"><tspan x="915" y="443.3">主打 Claude Code・認證只給企業夥伴・台北活動以開發者為主</tspan></text></g>
+<g class="a" style="--d:1.6s"><path d="M1310 533V597M1300 585L1310 598L1320 585" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#D97757"/><text fill="#D97757" font-family="Noto Serif TC" font-size="24"><tspan x="1340" y="578.3">被講師與技術學生轉述、放大</tspan></text></g>
+<g class="a" style="--d:2.4s"><rect x="881" y="653" width="858" height="298" rx="23" stroke-width="2" stroke="#D97757"/><text fill="#D97757" font-family="Cubic 11" font-size="32" letter-spacing="2px"><tspan x="920" y="710.5">02 兩級理論 → 社群講師</tspan></text><text fill="white" font-family="Fraunces" font-size="44" font-style="italic"><tspan x="920" y="767.9">Two-step flow</tspan></text><text fill="#BDB7AD" font-family="Fraunces" font-size="22"><tspan x="1203" y="766.4">Katz &amp; Lazarsfeld (1955)</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="920" y="871.7">Anthropic</tspan></text><path d="M1122 860H1166M1154 850L1167 860L1154 870" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9C978F"/><text fill="#D97757" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="1190" y="871.7">自媒體講師</tspan></text><text fill="#BDB7AD" font-family="Noto Serif TC" font-size="22"><tspan x="1190" y="909.5">1.03 萬–5.16 萬追蹤</tspan></text><path d="M1392 860H1436M1424 850L1437 860L1424 870" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9C978F"/><text fill="white" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="1484" y="871.7">一般學生</tspan></text><text fill="#BDB7AD" font-family="Noto Serif TC" font-size="22"><tspan x="1484" y="909.5">私訊分享・分組</tspan></text></g></g><defs><clipPath id="clip0_6_2"><rect x="180" y="290" width="620" height="680" rx="28"/></clipPath></defs></svg></section>
+<section class="slide" id="s9" aria-label="第 9 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#F5F4F0"/><text fill="#5E5A54" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">07 WHO SHARES</tspan></text><text fill="#5E5A54" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">09 / 12</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="165" y="219.1">社群發文者分類觀察</tspan></text>
+<g class="a" style="--d:.3s"><rect x="180.7" y="350.7" width="488.5" height="468.5" rx="27.2" fill="white" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#5E5A54" font-family="Silkscreen" font-size="36" letter-spacing="2px"><tspan x="220" y="423">TYPE A</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="220" y="475.8">技術學生</tspan></text><g fill="#0D0D0D" font-family="Noto Serif TC" font-size="22"><text font-weight="bold"><tspan x="220" y="575.5">形象</tspan><tspan x="220" y="633.5">目的</tspan><tspan x="220" y="691.5">能力</tspan><tspan x="220" y="749.5">品牌</tspan></text><text><tspan x="300" y="575.5">學程式、解資安題目</tspan><tspan x="300" y="633.5">記錄學習、找同好</tspan><tspan x="300" y="691.5">基礎程式能力</tspan><tspan x="300" y="749.5">成果分享、工具提到</tspan></text></g></g>
+<g class="a" style="--d:.8s"><rect x="716" y="351" width="488" height="468" rx="27" fill="white" stroke-width="2" stroke="#C0532D"/><text fill="#C0532D" font-family="Silkscreen" font-size="36" letter-spacing="2px"><tspan x="755" y="423">TYPE B</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="755" y="476.8">自媒體講師</tspan></text><text fill="#C0532D" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="1033" y="468.7">1 萬–5 萬人</tspan></text><g fill="#0D0D0D" font-family="Noto Serif TC" font-size="22"><text font-weight="bold"><tspan x="755" y="575.5">形象</tspan><tspan x="755" y="633.5">目的</tspan><tspan x="755" y="691.5">能力</tspan><tspan x="755" y="749.5">品牌</tspan></text><text><tspan x="835" y="575.5">AI 講師、前品牌行銷</tspan><tspan x="835" y="633.5">經營個人品牌、開課</tspan><tspan x="835" y="691.5">懂應用，不一定寫程式</tspan><tspan x="835" y="749.5">寫進個人主頁標籤</tspan></text></g>
+<g class="bob" fill="#D97757"><path d="M876.8 260H765.1V319.9H876.8V260Z"/><path d="M765.1 279.9H755V299.9H765.1V279.9Z"/><path d="M887 279.9H876.8V299.9H887V279.9Z"/><path d="M785.4 319.9H775.3V349.9H785.4V319.9Z"/><path d="M805.7 319.9H795.6V349.9H805.7V319.9Z"/><path d="M846.3 319.9H836.2V349.9H846.3V319.9Z"/><path d="M866.6 319.9H856.5V349.9H866.6V319.9Z"/><path d="M795.6 269.9H785.4V289.9H795.6V269.9Z" fill="#0D0D0D"/><path d="M856.5 269.9H846.3V289.9H856.5V269.9Z" fill="#0D0D0D"/></g></g>
+<g class="a" style="--d:1.3s"><rect x="1250" y="350" width="490" height="470" rx="28" stroke="#D8D4CC" stroke-width="1.5" stroke-dasharray="10 8"/><text fill="#5E5A54" font-family="Silkscreen" font-size="36" letter-spacing="2px"><tspan x="1290" y="423">TYPE C</tspan></text><text fill="#5E5A54" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="1290" y="475.8">一般使用者</tspan></text><g fill="#5E5A54" font-family="Noto Serif TC" font-size="22"><text font-weight="bold"><tspan x="1290" y="575.5">形象</tspan><tspan x="1290" y="633.5">目的</tspan><tspan x="1290" y="691.5">能力</tspan><tspan x="1290" y="749.5">品牌</tspan></text><text><tspan x="1370" y="575.5">文組學生、上班族</tspan><tspan x="1370" y="633.5">在回覆區附和或反駁</tspan><tspan x="1370" y="691.5">不寫程式</tspan><tspan x="1370" y="749.5">很少說出品牌名</tspan></text></g></g></g></svg></section>
+<section class="slide" id="s10" aria-label="第 10 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#F5F4F0"/><text fill="#5E5A54" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">08 THE GAP</tspan></text><text fill="#5E5A54" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">10 / 12</tspan></text><g><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="180" y="219.1">官方資源都給企業，個人只好去找</tspan></text><text fill="#C0532D" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="1140" y="219.1">講師</tspan></text></g>
+<g class="a" style="--d:.3s"><rect x="180.7" y="360.7" width="448.5" height="338.5" rx="27.2" fill="white" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#5E5A54" font-family="Silkscreen" font-size="22" letter-spacing="2px"><tspan x="220" y="418.5">01 官方</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="220" y="475.8">資源傾斜企業</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="24"><tspan x="220" y="540.3">・架構師認證：據講師貼文，</tspan><tspan x="220" y="580.3">　只開放企業合作夥伴</tspan><tspan x="220" y="620.3">・校園計畫：2026 秋季申請已截止</tspan><tspan x="220" y="660.3">・個人：只剩免費線上課程</tspan></text></g>
+<g class="a" style="--d:.9s"><path d="M644.5 560H718.5M706.5 550L719.5 560L706.5 570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#C0532D"/><rect x="735" y="360" width="450" height="340" rx="28" stroke="#C0532D" stroke-width="1.5" stroke-dasharray="10 8"/><text fill="#C0532D" font-family="Silkscreen" font-size="22" letter-spacing="2px"><tspan x="775" y="418.5">02 個人</tspan></text><text fill="#C0532D" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="775" y="475.8">學習出現缺口</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="24"><tspan x="775" y="540.3">・想考官方認證的個人無法報名</tspan></text></g>
+<g class="a" style="--d:1.5s"><path d="M1199.5 560H1273.5M1261.5 550L1274.5 560L1261.5 570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#C0532D"/><rect x="1290.7" y="360.7" width="448.5" height="338.5" rx="27.2" fill="white" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#5E5A54" font-family="Silkscreen" font-size="22" letter-spacing="2px"><tspan x="1330" y="418.5">03 講師</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="40" font-weight="900"><tspan x="1330" y="475.8">自媒體講師補位</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="24"><tspan x="1330" y="540.3">・改發「個人能考」的學習清單</tspan><tspan x="1330" y="580.3">・清單 4 項中只有 1 項是 Claude</tspan></text></g>
+<g class="a" style="--d:2.1s"><text fill="#5E5A54" font-family="Noto Serif TC" font-size="22" font-weight="bold"><tspan x="180" y="795.5">講師清單</tspan></text><rect x="181" y="813" width="230" height="54" rx="27" fill="white" stroke-width="2" stroke="#C0532D"/><text fill="#C0532D" font-family="Noto Serif TC" font-size="24"><tspan x="204" y="853.3">Claude 官方課程</tspan></text><rect x="428.7" y="812.7" width="175.5" height="54.5" rx="27.2" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="24"><tspan x="452" y="853.3">微軟 AI-900</tspan></text><rect x="621.7" y="812.7" width="291.5" height="54.5" rx="27.2" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="24"><tspan x="645" y="853.3">Hugging Face Agents</tspan></text><rect x="930.7" y="812.7" width="288.5" height="54.5" rx="27.2" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="24"><tspan x="954" y="853.3">LangChain Academy</tspan></text></g></g></svg></section>
+<section class="slide" id="s11" aria-label="第 11 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#F5F4F0"/><text fill="#5E5A54" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">09 REDESIGN</tspan></text><text fill="#5E5A54" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">11 / 12</tspan></text><g><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="180" y="219.1">把訊息改成</tspan></text><text fill="#C0532D" font-family="Noto Serif TC" font-size="64" font-weight="900"><tspan x="500" y="219.1">「你也做得到」</tspan></text></g>
+<g class="a" style="--d:.3s"><rect x="180" y="414" width="780" height="1" fill="#D8D4CC"/><text fill="#C0532D" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="180" y="333.7">受眾</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="28" font-weight="bold"><tspan x="300" y="332.1">不寫程式的大學生</tspan></text><text fill="#5E5A54" font-family="Noto Serif TC" font-size="24"><tspan x="300" y="377.3">第 9 頁：一般使用者目前缺席</tspan></text></g>
+<g class="a" style="--d:.6s"><rect x="180" y="554" width="780" height="1" fill="#D8D4CC"/><text fill="#C0532D" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="180" y="473.7">管道</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="28" font-weight="bold"><tspan x="300" y="472.1">講師合作＋系學會、課程群組</tspan></text><text fill="#5E5A54" font-family="Noto Serif TC" font-size="24"><tspan x="300" y="517.3">第 8 頁：沿用兩級傳播</tspan></text></g>
+<g class="a" style="--d:.9s"><rect x="180" y="694" width="780" height="1" fill="#D8D4CC"/><text fill="#C0532D" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="180" y="613.7">訊息</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="28" font-weight="bold"><tspan x="300" y="612.1">展示具體成果，不比誰聰明</tspan></text><text fill="#5E5A54" font-family="Noto Serif TC" font-size="24"><tspan x="300" y="657.3">第 4 頁：避免再強化品牌階級</tspan></text></g>
+<g class="a" style="--d:1.2s"><rect x="180" y="834" width="780" height="1" fill="#D8D4CC"/><text fill="#C0532D" font-family="Noto Serif TC" font-size="26" font-weight="bold"><tspan x="180" y="753.7">評估</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="28" font-weight="bold"><tspan x="300" y="752.1">非資訊科系報名比例</tspan></text><text fill="#5E5A54" font-family="Noto Serif TC" font-size="24"><tspan x="300" y="797.3">活動後是否出現「我也做得到」的貼文</tspan></text></g>
+<g class="a" style="--d:1.8s"><path d="M977 572H1041M1029 562L1042 572L1029 582" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#C0532D"/><rect x="1070.7" y="290.7" width="668.5" height="558.5" rx="27.2" fill="white" stroke-width="1.5" stroke="#D8D4CC"/><g class="bob"><g fill="#C0532D"><path d="M1180 336H1125V366H1180V336Z"/><path d="M1125 346H1120V356H1125V346Z"/><path d="M1185 346H1180V356H1185V346Z"/><path d="M1135 366H1130V381H1135V366Z"/><path d="M1145 366H1140V381H1145V366Z"/><path d="M1165 366H1160V381H1165V366Z"/><path d="M1175 366H1170V381H1175V366Z"/></g><path d="M1140 341H1135V351H1140V341Z" fill="white"/><path d="M1170 341H1165V351H1170V341Z" fill="white"/></g><text fill="#5E5A54" font-family="Noto Serif TC" font-size="22"><tspan x="1200" y="365.5">重新設計的訊息（示意）</tspan></text><g><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="48" font-weight="900"><tspan x="1120" y="464.2">不用寫程式，</tspan><tspan x="1120" y="531.2">也能用 </tspan><tspan x="1437.1" y="531.2"> 做報</tspan><tspan x="1586.9" y="531.2">。</tspan></text><text fill="#C0532D" font-family="Fraunces" font-size="48" font-weight="bold"><tspan x="1275.8" y="531.2">Claude</tspan></text><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="48" font-weight="900" letter-spacing="-6px"><tspan x="1544.9" y="531.2">告</tspan></text></g><text fill="#5E5A54" font-family="Noto Serif TC" font-size="24"><tspan x="1120" y="599.3">90 分鐘中文工作坊</tspan><tspan x="1120" y="637.3">用 Cowork 把一學期的筆記整理成報告大綱</tspan></text><rect x="1120" y="720" width="150" height="50" rx="25" fill="#0D0D0D"/><text fill="white" font-family="Noto Serif TC" font-size="22"><tspan x="1140" y="756.5">零程式基礎</tspan></text><rect x="1282.7" y="720.7" width="170.5" height="48.5" rx="24.2" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="22"><tspan x="1302" y="756.5">帶自己的筆電</tspan></text><rect x="1466.7" y="720.7" width="170.5" height="48.5" rx="24.2" stroke-width="1.5" stroke="#D8D4CC"/><text fill="#0D0D0D" font-family="Noto Serif TC" font-size="22"><tspan x="1486" y="756.5">做完帶走成果</tspan></text></g></g></svg></section>
+<section class="slide" id="s12" aria-label="第 12 頁"><svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><g><rect width="1920" height="1080" fill="#0D0D0D"/><text fill="#BDB7AD" font-family="Silkscreen" font-size="40" letter-spacing="3px"><tspan x="180" y="117.1">REFERENCES</tspan></text><text fill="#BDB7AD" font-family="Silkscreen" font-size="22" letter-spacing="3px"><tspan x="1660" y="1022.5">12 / 12</tspan></text><text fill="white" font-family="Noto Serif TC" font-size="56" font-weight="900"><tspan x="180" y="214.2">參考資料</tspan></text>
+<g fill="#D4D4D4" font-family="Noto Serif TC" font-size="21"><text fill="#D97757" font-size="22" font-weight="bold"><tspan x="180" y="275.5">Threads 貼文</tspan></text>
+<text><tspan x="180" y="311.5">9101.suryhphez. (2026, November 22). [Threads post]. Threads. </tspan></text><a href="https://www.threads.com/share/BAmH5s_vgp"><text text-decoration="underline"><tspan x="825.7" y="311.5">https://</tspan><tspan x="180" y="340.5">www.threads.com/share/BAmH5s_vgp</tspan></text></a>
+<text><tspan x="180" y="379.5">aldrich0119. (2026, November 26). 要如何在大學期間快速判斷同學的認知水平 </tspan><tspan x="180" y="408.5">[Threads post]. Threads. </tspan></text><a href="https://www.threads.com/share/_z_vs9ahZ"><text text-decoration="underline"><tspan x="433.1" y="408.5">https://www.threads.com/share/_z_vs9ahZ</tspan></text></a>
+<text><tspan x="180" y="447.5">metaissh1t. (2026, November 19). 今天 claude 突然有點笨 [Threads post]. </tspan><tspan x="180" y="476.5">Threads. </tspan></text><a href="https://www.threads.com/share/BAT5gp-8ak"><text text-decoration="underline"><tspan x="275" y="476.5">https://www.threads.com/share/BAT5gp-8ak</tspan></text></a>
+<text><tspan x="180" y="515.5">jiang_yude_coach. (2026, December 1). 昨天看到有人分享考到 Anthropic 官</tspan><tspan x="180" y="544.5">方的 Claude AI 架構師認證 [Threads post]. Threads.</tspan></text><a href="https://www.threads.com/share/BAWFR9FtJu"><text text-decoration="underline"><tspan x="185.3" y="573.5">https://www.threads.com/share/BAWFR9FtJu</tspan></text></a>
+<text fill="#D97757" font-size="22" font-weight="bold"><tspan x="180" y="632.5">理論</tspan></text>
+<text><tspan x="180" y="668.5">Berlo, D. K. (1960). The process of communication. Holt, Rinehart and </tspan><tspan x="180" y="697.5">Winston.</tspan></text><text><tspan x="180" y="736.5">Cooper, A. (1999). The inmates are running the asylum. Sams.</tspan></text><text><tspan x="180" y="775.5">Katz, E., &amp; Lazarsfeld, P. F. (1955). Personal influence. Free Press.</tspan></text>
+<text fill="#D97757" font-size="22" font-weight="bold"><tspan x="980" y="275.5">新聞與官方資料</tspan></text>
+<text><tspan x="980" y="311.5">Axios. (2025, September 18). Anthropic launches first brand campaign for </tspan><tspan x="980" y="340.5">Claude. </tspan></text><a href="https://www.axios.com/2025/09/18/anthropic-brand-campaign-claude"><text text-decoration="underline"><tspan x="1063.2" y="340.5">https://www.axios.com/2025/09/18/anthropic-brand-campaign-</tspan><tspan x="980" y="369.5">claude</tspan></text></a>
+<text><tspan x="980" y="408.5">TechCrunch. (2026, January 12). Anthropic's new Cowork tool offers </tspan><tspan x="980" y="437.5">Claude Code without the code. </tspan></text><a href="https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/"><text text-decoration="underline"><tspan x="1298.2" y="437.5">https://techcrunch.com/2026/01/12/</tspan><tspan x="980" y="466.5">anthropics-new-cowork-tool-offers-claude-code-without-the-code/</tspan></text></a>
+<text><tspan x="980" y="505.5">TechCrunch. (2026, February 4). Sam Altman got exceptionally testy over </tspan><tspan x="980" y="534.5">Claude Super Bowl ads. </tspan></text><a href="https://techcrunch.com/2026/02/04/sam-altman-got-exceptionally-testy-over-claude-super-bowl-ads"><text text-decoration="underline"><tspan x="1224.5" y="534.5">https://techcrunch.com/2026/02/04/sam-altman-</tspan><tspan x="980" y="563.5">got-exceptionally-testy-over-claude-super-bowl-ads</tspan></text></a>
+<text><tspan x="980" y="602.5">Reworked. (2026, July). OpenAI launches ChatGPT Work. </tspan></text><a href="https://reworked.co/digital-workplace/openai-debuts-direct-claude-cowork-competitor-chatgpt-work/"><text text-decoration="underline"><tspan x="1563.4" y="602.5">https://</tspan><tspan x="980" y="631.5">reworked.co/digital-workplace/openai-debuts-direct-claude-cowork-</tspan><tspan x="980" y="660.5">competitor-chatgpt-work/</tspan></text></a>
+<text><tspan x="980" y="699.5">Anthropic. (n.d.). Claude Campus Program. </tspan></text><a href="https://claude.com/programs/campus"><text text-decoration="underline"><tspan x="1428.3" y="699.5">https://claude.com/programs/</tspan><tspan x="980" y="728.5">campus</tspan></text></a>
+<text><tspan x="980" y="767.5">Claude Community Events. (2026). Claude Code Meetup Taipei [Event </tspan><tspan x="980" y="796.5">page]. Luma. </tspan></text><a href="https://luma.com/znau3s6w"><text text-decoration="underline"><tspan x="1117.3" y="796.5">https://luma.com/znau3s6w</tspan></text></a>
+<text><tspan x="980" y="835.5">Claude Community Events. (2026). Taipei | Code with Claude Workshop </tspan><tspan x="980" y="864.5">[Event page]. Luma. </tspan></text><a href="https://luma.com/claude-u8gm"><text text-decoration="underline"><tspan x="1187.4" y="864.5">https://luma.com/claude-u8gm</tspan></text></a>
+<text><tspan x="980" y="903.5">Claude Community Events. (2026). Taipei | Claude Code for Everyone </tspan><tspan x="980" y="932.5">[Event page]. Luma. </tspan></text><a href="https://luma.com/claude-taipei-2"><text text-decoration="underline"><tspan x="1187.4" y="932.5">https://luma.com/claude-taipei-2</tspan></text></a></g></g></svg></section>
+</div>
+<div id="hint">左右滑動或點一下換頁</div>
 <script>
 (function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var stage=document.getElementById('stage'),panel=document.getElementById('panel'),hint=document.getElementById('hint');
-  var i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
-  function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform='scale('+s+')';}
-  function show(n){
-    i=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(el,k){el.classList.toggle('active',k===i);});
-    var note=slides[i].querySelector('.notes');
-    panel.innerHTML='<b>NOTES '+String(i+1).padStart(2,'0')+'</b><br>'+(note?note.innerHTML:'');
-    history.replaceState(null,'','#'+(i+1));
+  var slides=[].slice.call(document.querySelectorAll('.slide')), N=slides.length, cur=-1, stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+') translate(-50%,-50%)';}
+  function fromHash(){var m=/^#(\d+)$/.exec(location.hash);var n=m?parseInt(m[1],10):1;return Math.min(Math.max(n,1),N)-1;}
+  function show(i){
+    i=Math.min(Math.max(i,0),N-1); if(i===cur) return;
+    if(cur>=0) slides[cur].classList.remove('active');
+    var el=slides[i]; void el.offsetWidth; el.classList.add('active'); cur=i;
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
   }
-  document.addEventListener('keydown',function(e){
-    var k=e.key;
-    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1);}
-    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1);}
-    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
-    else if(k==='n'||k==='N'){panel.classList.toggle('open');}
-    else if(k==='f'||k==='F'){
-      if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
-      else{document.exitFullscreen&&document.exitFullscreen();}
-    }
+  var lock=0; function step(d){var t=Date.now(); if(t-lock<350) return; lock=t; show(cur+d);}
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();step(1);}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();step(-1);}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(N-1);}
   });
-  document.querySelectorAll('.slide a').forEach(function(a){a.target='_blank';a.rel='noopener';});
-  document.querySelector('.deck').addEventListener('click',function(e){if(e.target.closest('a'))return;show(e.clientX>window.innerWidth/2?i+1:i-1);});
-  window.addEventListener('resize',fit);
-  fit();show(i);
-  setTimeout(function(){hint.style.opacity='0';},3500);
+  var tx=null,ty=null,touched=0;
+  addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+  addEventListener('touchend',function(e){
+    if(tx===null) return; var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty; tx=null; touched=Date.now();
+    if(e.target.closest&&e.target.closest('a')) return;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) step(dx<0?1:-1);
+    else if(Math.abs(dx)<10&&Math.abs(dy)<10) step(t.clientX<innerWidth/3?-1:1);
+    e.preventDefault();
+  },{passive:false});
+  addEventListener('click',function(e){
+    if(Date.now()-touched<600) return;
+    if(e.target.closest&&e.target.closest('a')) return;
+    step(e.clientX<innerWidth/3?-1:1);
+  });
+  addEventListener('hashchange',function(){show(fromHash());});
+  addEventListener('resize',fit); fit(); show(fromHash());
+  if('ontouchstart' in window){var h=document.getElementById('hint');h.classList.add('show');setTimeout(function(){h.classList.remove('show');},3000);}
 })();
 </script>
 </body>
